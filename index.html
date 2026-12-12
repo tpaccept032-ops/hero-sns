@@ -48,12 +48,14 @@
 
     .notice-modal {
       width: 100%;
-      max-width: 430px;
+      max-width: 460px;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 28px 24px;
+      padding: 26px 24px;
       box-shadow: 0 16px 40px rgba(15, 20, 25, 0.18);
+      max-height: 90dvh;
+      overflow-y: auto;
     }
 
     .notice-badge {
@@ -66,7 +68,7 @@
       color: var(--theme);
       font-size: 12px;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .notice-title {
@@ -85,13 +87,13 @@
       border-radius: 16px;
       background: #fafafa;
       border: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .notice-list li {
       position: relative;
       padding-left: 14px;
-      font-size: 13.5px;
+      font-size: 13.3px;
       line-height: 1.6;
       color: var(--text-main);
       word-break: keep-all;
@@ -104,6 +106,21 @@
       top: 0;
       color: var(--theme);
       font-weight: 900;
+    }
+
+    .notice-sub-note {
+      display: block;
+      margin-top: 3px;
+      padding-left: 4px;
+      color: var(--text-sub);
+      font-size: 12.5px;
+    }
+
+    .notice-updated {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
     }
 
     .notice-confirm-btn {
@@ -667,10 +684,18 @@
       gap: 10px;
     }
 
+    .rt-pop-item svg {
+      width: 17px;
+      height: 17px;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+
     .rt-pop-item:hover { background: #f7f9f9; }
 
     .drawer {
-      margin-top: 10px;
+      margin-top: 8px;
+      margin-bottom: 6px;
       padding: 10px 12px;
       background: #f7f9f9;
       border-radius: 14px;
@@ -721,7 +746,7 @@
       cursor: pointer;
     }
 
-    .sub-react-bar { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
+    .sub-react-bar { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
 
     .sub-act-btn {
       border: none;
@@ -739,6 +764,26 @@
     .sub-act-btn svg { width: 17px; height: 17px; }
     .sub-act-btn.rt:hover, .sub-act-btn.rt.active { color: var(--green); }
     .sub-act-btn.like:hover, .sub-act-btn.like.active { color: #f91880; }
+    .sub-act-btn.reply:hover { color: var(--blue); }
+
+    /* 관리자 답장 스레드 표시 */
+    .admin-sub-thread {
+      margin-top: 8px;
+      padding-left: 10px;
+      border-left: 2px solid #cfd9de;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sub-reply-card {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: #fafafa;
+    }
 
     /* 공유 모달 */
     .modal-backdrop {
@@ -817,6 +862,7 @@
     .setting-card { border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
     .setting-title { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
     .setting-sub { font-size: 12.5px; color: var(--text-sub); margin-bottom: 12px; line-height: 1.45; }
+    .setting-warning { font-size: 11.5px; color: #8b98a5; margin-top: 6px; }
 
     .char-avatar-manager { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
     .char-pfp-item {
@@ -829,13 +875,67 @@
       background: #fafafa;
     }
 
+    /* 프로필 추천 업로드 UI */
+    .pfp-rec-thumbs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .pfp-rec-thumb {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #cfd9de;
+    }
+
+    .pfp-rec-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pfp-rec-thumb button {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 20, 25, 0.75);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-rec-images {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .admin-rec-images img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid #cfd9de;
+    }
+
     .color-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .color-chip { padding: 6px 12px; border-radius: 999px; border: 1px solid #e2e8f0; background: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .color-swatch { width: 12px; height: 12px; border-radius: 50%; }
     .color-custom-row { display: flex; gap: 8px; align-items: center; }
     .color-custom-row input { padding: 8px 12px; border: 1px solid #cfd9de; border-radius: 10px; font-size: 13.5px; width: 150px; }
     .apply-btn { padding: 8px 14px; border: none; border-radius: 10px; background: var(--theme); color: #ffffff; font-size: 13px; font-weight: 800; cursor: pointer; }
-    .suggestion-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .suggestion-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
     .suggestion-item { padding: 10px 12px; border-radius: 12px; background: #f7f9f9; font-size: 13px; }
     .empty-note { padding: 36px 16px; text-align: center; color: var(--text-sub); font-size: 13.5px; }
     .hidden { display: none !important; }
@@ -848,10 +948,16 @@
       <div class="notice-badge">♥ 안내 및 주의사항</div>
       <h2 class="notice-title">입장 전 꼭 확인해 주세요!</h2>
       <ul class="notice-list">
+        <li>제작자 X (구 트위터) 아이디 @namereq_uired</li>
         <li>이 사이트는 [나의 히어로 아카데미아] 에 나오는 [바쿠고 카츠키 x 미도리야 이즈쿠] CP 를 위한 사이트입니다.</li>
+        <li>
+          바쿠고와 미도리야 프로필 사진은 주기적으로 변경될 예정입니다.
+          <span class="notice-sub-note">(건의 사항 아래 프로필 추천에 이미지를 주시거나 트위터 링크를 주시면 변경하도록 하겠습니다!)</span>
+        </li>
         <li>아마추어가 만들었으며 왼쪽 프로필 로고를 누르면 익명으로 건의사항을 보낼 수 있습니다. 수정할 부분이 있거나 추가할 사항이 있으면 남겨주세요!</li>
-        <li>업데이트가 이뤄지면 그전에 올라와있던 게시글이 지워집니다. 사이트 최적화를 위한 선택이었으며 조금 더 업데이트를 해보고 사이트가 터지지 않고 잘 운영된다면 업데이트 이후에도 기록이 남을 수 있게 바꿔두겠습니다.</li>
+        <li>업데이트가 이뤄지면 그전에 올라와 있던 게시글이 지워집니다. 사이트 최적화를 위한 선택이었으며 조금 더 업데이트를 해보고 사이트가 터지지 않고 잘 운영된다면 업데이트 이후에도 기록이 남을 수 있게 바꿔두겠습니다.</li>
       </ul>
+      <div class="notice-updated">마지막 업데이트 2026-12-13</div>
       <button type="button" class="notice-confirm-btn" id="closeEntryNoticeBtn">확인하고 입장하기</button>
     </div>
   </div>
@@ -1042,6 +1148,7 @@
             </div>
           </div>
 
+          <!-- 익명 건의사항 -->
           <div class="setting-card">
             <div class="setting-title">익명 건의사항 보내기</div>
             <div class="setting-sub">남긴 건의사항은 관리자만 확인할 수 있어요.</div>
@@ -1052,6 +1159,27 @@
             <div class="hidden" id="adminSuggestionBox">
               <div class="setting-title" style="margin-top:18px; font-size:13.5px;">관리자 전용 건의함</div>
               <div class="suggestion-list" id="suggestionList"></div>
+            </div>
+          </div>
+
+          <!-- 익명 프로필 추천 (관리자만 확인 가능) -->
+          <div class="setting-card">
+            <div class="setting-title">익명 프로필 추천 보내기</div>
+            <div class="setting-sub">
+              바쿠고·미도리야 프로필로 추천하고 싶은 이미지(최대 2장)와 설명 또는 트위터 링크(최대 100자)를 남길 수 있어요. 보내진 내용은 관리자만 확인할 수 있습니다.
+            </div>
+            <div class="drawer-row">
+              <input type="text" id="pfpRecInput" placeholder="설명 또는 트위터 링크 입력 (최대 100자)" maxlength="100" />
+              <button type="button" class="mini-pill-btn" id="pickPfpRecImgBtn" style="padding:0 12px;">사진 (최대 2장)</button>
+              <button type="button" class="drawer-send" id="sendPfpRecBtn">보내기</button>
+            </div>
+            <input type="file" id="pfpRecFileInput" accept="image/*" multiple class="hidden" />
+            <div class="pfp-rec-thumbs hidden" id="pfpRecPreviewList"></div>
+            <div class="setting-warning">본인 그림이 아닌 그림은 올리기를 금합니다.</div>
+
+            <div class="hidden" id="adminPfpRecBox">
+              <div class="setting-title" style="margin-top:18px; font-size:13.5px;">관리자 전용 프로필 추천함</div>
+              <div class="suggestion-list" id="adminPfpRecList"></div>
             </div>
           </div>
         </div>
@@ -1082,6 +1210,8 @@
     const socket = io();
 
     const ICON_RT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>`;
+    const ICON_QUOTE_PEN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
+    const ICON_REPLY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>`;
     const ICON_HEART_OUTLINE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`;
     const ICON_HEART_FILLED = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`;
 
@@ -1093,6 +1223,7 @@
     let composerChar = 'bakugo';
     let attachedImg = '';
     let shareTargetPost = null;
+    let pfpRecImages = [];
 
     let characters = {
       bakugo: { key: 'bakugo', name: '大.爆.殺.神 ダイナマイト', handle: '@GreatExplosionMurderGodDynamite', avatar: '' },
@@ -1102,6 +1233,7 @@
     let notifications = [];
     let dmRooms = {};
     let suggestions = [];
+    let profileRecommendations = [];
 
     let userSelectedChar = 'bakugo';
     let adminSelectedUserHandle = '';
@@ -1116,7 +1248,6 @@
 
     const $ = (id) => document.getElementById(id);
 
-    // 입장 전 주의사항 팝업 닫기
     $('closeEntryNoticeBtn').addEventListener('click', () => {
       $('entryNoticeModal').classList.add('hidden');
       $('loginPwInput').focus();
@@ -1214,6 +1345,7 @@
       if (viewId === 'viewSettings') {
         renderCharacterPfpManager();
         renderSuggestions();
+        renderProfileRecommendations();
       }
     }
 
@@ -1282,11 +1414,13 @@
       $('adminComposer').classList.toggle('hidden', !isAdmin);
       $('adminCharacterPfpCard').classList.toggle('hidden', !isAdmin);
       $('adminSuggestionBox').classList.toggle('hidden', !isAdmin);
+      $('adminPfpRecBox').classList.toggle('hidden', !isAdmin);
 
       posts = Array.isArray(data.posts) ? data.posts : [];
       notifications = Array.isArray(data.notifications) ? data.notifications : [];
       dmRooms = data.dmRooms && typeof data.dmRooms === 'object' ? data.dmRooms : {};
       suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
+      profileRecommendations = Array.isArray(data.profileRecommendations) ? data.profileRecommendations : [];
 
       hydrateAccountSets(data.account);
 
@@ -1309,6 +1443,7 @@
       if (payload.dmRooms) dmRooms = payload.dmRooms;
       if (payload.account) hydrateAccountSets(payload.account);
       if (payload.suggestions) suggestions = payload.suggestions;
+      if (payload.profileRecommendations) profileRecommendations = payload.profileRecommendations;
       setComposerChar(composerChar);
       renderAll();
     });
@@ -1318,6 +1453,11 @@
       renderSuggestions();
     });
 
+    socket.on('sync_profile_recommendations', (list) => {
+      profileRecommendations = Array.isArray(list) ? list : [];
+      renderProfileRecommendations();
+    });
+
     function renderAll() {
       renderHomeFeed();
       renderNotifications();
@@ -1325,6 +1465,7 @@
       renderDmView();
       renderCharacterPfpManager();
       renderSuggestions();
+      renderProfileRecommendations();
       updateNotifBadge();
     }
 
@@ -1447,6 +1588,43 @@
       `;
     }
 
+    function adminCharOnlySelectHtml() {
+      return `
+        <select class="drawer-select">
+          <option value="bakugo">大.爆.殺.神 ダイナマイト</option>
+          <option value="deku">デク</option>
+        </select>
+      `;
+    }
+
+    function renderSubRepliesHtml(subReplies) {
+      if (!Array.isArray(subReplies) || subReplies.length === 0) return '';
+      return `
+        <div class="admin-sub-thread">
+          ${subReplies.map((sr) => {
+            const cKey = sr.charKey === 'deku' ? 'deku' : 'bakugo';
+            const letter = cKey === 'deku' ? '緑' : '爆';
+            return `
+              <div class="sub-reply-card">
+                <div class="tweet-avatar ${cKey}" style="width:28px;height:28px;font-size:11px;">
+                  ${renderAvatarInner(cKey, letter)}
+                </div>
+                <div style="flex:1;min-width:0;">
+                  <div class="tweet-author-wrap" style="margin-bottom:2px;">
+                    <span class="author-name" style="font-size:13px;">${escapeHtml(sr.authorName)}</span>
+                    <span class="theme-verified" style="width:14px;height:14px;font-size:9px;">✓</span>
+                    <span class="author-handle" style="font-size:12px;">${escapeHtml(sr.authorHandle)}</span>
+                    <span class="tweet-time" style="font-size:12px;">· ${shortTime(sr.createdAt)}</span>
+                  </div>
+                  <div style="font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word;">${escapeHtml(sr.content)}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
     function renderHomeFeed() {
       const listEl = $('homeFeedList');
       listEl.innerHTML = '';
@@ -1467,6 +1645,13 @@
               const qLiked = quoteLiked.has(q.id);
               const qRt = quoteRt.has(q.id);
               const qCharKey = q.isAdminChar ? (q.authorHandle === '@DEKU' ? 'deku' : 'bakugo') : 'bakugo';
+              const qTarget = q.quotedTarget || {
+                authorName: post.character.name,
+                authorHandle: post.character.handle,
+                isAdminChar: true,
+                content: post.content || '이미지 게시물',
+                createdAt: post.createdAt
+              };
               return `
                 <div class="tweet-row" style="margin-bottom:12px;">
                   <div class="avatar-col">
@@ -1487,13 +1672,18 @@
                     <div class="tweet-text" style="font-size:14px;">${escapeHtml(q.content)}</div>
                     <div class="quoted-tweet-box">
                       <div class="quoted-header">
-                        <strong>${escapeHtml(post.character.name)}</strong>
-                        <span class="theme-verified">✓</span>
-                        <span>${escapeHtml(post.character.handle)} · ${shortTime(post.createdAt)}</span>
+                        <strong>${escapeHtml(qTarget.authorName)}</strong>
+                        ${qTarget.isAdminChar ? '<span class="theme-verified">✓</span>' : ''}
+                        <span>${escapeHtml(qTarget.authorHandle)} · ${shortTime(qTarget.createdAt)}</span>
                       </div>
-                      <div class="quoted-body">${escapeHtml(post.content || '이미지 게시물')}</div>
+                      <div class="quoted-body">${escapeHtml(qTarget.content)}</div>
                     </div>
                     <div class="sub-react-bar">
+                      ${isAdmin ? `
+                        <button type="button" class="sub-act-btn reply" data-open-drawer="admin_quo_rep_${q.id}" title="답장">
+                          ${ICON_REPLY}<span>답장</span>
+                        </button>
+                      ` : ''}
                       <button type="button" class="sub-act-btn rt ${qRt ? 'active' : ''}" data-quo-rt="${post.id}::${q.id}">
                         ${ICON_RT}<span>${fmtNum(q.retweets)}</span>
                       </button>
@@ -1501,6 +1691,21 @@
                         ${qLiked ? ICON_HEART_FILLED : ICON_HEART_OUTLINE}<span>${fmtNum(q.likes)}</span>
                       </button>
                     </div>
+
+                    ${isAdmin ? `
+                      <div class="drawer" id="admin_quo_rep_${q.id}">
+                        <div class="drawer-top">
+                          <span>인용에 캐릭터로 답장하기</span>
+                          ${adminCharOnlySelectHtml()}
+                        </div>
+                        <div class="drawer-row">
+                          <input type="text" placeholder="답장 내용을 입력하세요..." maxlength="240" />
+                          <button type="button" class="drawer-send" data-send-admin-quo-rep="${post.id}::${q.id}">답장</button>
+                        </div>
+                      </div>
+                    ` : ''}
+
+                    ${renderSubRepliesHtml(q.subReplies)}
                   </div>
                 </div>
               `;
@@ -1535,13 +1740,49 @@
                 </div>
                 <div class="tweet-text" style="font-size:14px;">${escapeHtml(rep.content)}</div>
                 <div class="sub-react-bar">
+                  ${isAdmin ? `
+                    <button type="button" class="sub-act-btn reply" data-open-drawer="admin_rep_reply_${rep.id}" title="답장">
+                      ${ICON_REPLY}<span>답장</span>
+                    </button>
+                  ` : ''}
                   <button type="button" class="sub-act-btn rt ${rRt ? 'active' : ''}" data-rep-rt="${post.id}::${rep.id}">
                     ${ICON_RT}<span>${fmtNum(rep.retweets)}</span>
                   </button>
+                  ${isAdmin ? `
+                    <button type="button" class="sub-act-btn reply" data-open-drawer="admin_rep_quote_${rep.id}" title="멘션 인용">
+                      ${ICON_QUOTE_PEN}<span>인용</span>
+                    </button>
+                  ` : ''}
                   <button type="button" class="sub-act-btn like ${rLiked ? 'active' : ''}" data-rep-like="${post.id}::${rep.id}">
                     ${rLiked ? ICON_HEART_FILLED : ICON_HEART_OUTLINE}<span>${fmtNum(rep.likes)}</span>
                   </button>
                 </div>
+
+                ${isAdmin ? `
+                  <div class="drawer" id="admin_rep_reply_${rep.id}">
+                    <div class="drawer-top">
+                      <span>멘션에 캐릭터로 답장하기</span>
+                      ${adminCharOnlySelectHtml()}
+                    </div>
+                    <div class="drawer-row">
+                      <input type="text" placeholder="멘션 답장을 입력하세요..." maxlength="240" />
+                      <button type="button" class="drawer-send" data-send-admin-rep-reply="${post.id}::${rep.id}">답장</button>
+                    </div>
+                  </div>
+
+                  <div class="drawer" id="admin_rep_quote_${rep.id}">
+                    <div class="drawer-top">
+                      <span>이 멘션을 캐릭터로 인용하기</span>
+                      ${adminCharOnlySelectHtml()}
+                    </div>
+                    <div class="drawer-row">
+                      <input type="text" placeholder="인용 코멘트를 입력하세요..." maxlength="240" />
+                      <button type="button" class="drawer-send" data-send-admin-rep-quote="${post.id}::${rep.id}">인용</button>
+                    </div>
+                  </div>
+                ` : ''}
+
+                ${renderSubRepliesHtml(rep.subReplies)}
               </div>
             </div>
           `;
@@ -1576,7 +1817,7 @@
 
               <div class="tweet-actions">
                 <button type="button" class="act-btn reply" data-open-drawer="rep_drawer_${post.id}" title="멘션">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                  ${ICON_REPLY}
                   <span>${fmtNum((post.replies || []).length)}</span>
                 </button>
 
@@ -1586,10 +1827,10 @@
 
                 <div class="rt-popover" id="rt_pop_${post.id}">
                   <button type="button" class="rt-pop-item" data-do-rt="${post.id}">
-                    <span>🔁</span><span>재게시</span>
+                    ${ICON_RT}<span>재게시</span>
                   </button>
                   <button type="button" class="rt-pop-item" data-do-quote-open="quo_drawer_${post.id}">
-                    <span>✎</span><span>인용하세요</span>
+                    ${ICON_QUOTE_PEN}<span>인용하세요</span>
                   </button>
                 </div>
 
@@ -1707,6 +1948,46 @@
           const content = input.value.trim();
           if (!content) return;
           socket.emit('add_quote', { postId, content, asCharKey: sel ? sel.value : '' });
+          input.value = '';
+        });
+      });
+
+      // 관리자: 멘션에 답장 / 멘션 인용 / 인용에 답장
+      listEl.querySelectorAll('[data-send-admin-rep-reply]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [postId, replyId] = btn.getAttribute('data-send-admin-rep-reply').split('::');
+          const box = document.getElementById(`admin_rep_reply_${replyId}`);
+          const input = box.querySelector('input');
+          const sel = box.querySelector('select');
+          const content = input.value.trim();
+          if (!content) return;
+          socket.emit('admin_reply_to_mention', { postId, replyId, content, asCharKey: sel ? sel.value : 'bakugo' });
+          input.value = '';
+        });
+      });
+
+      listEl.querySelectorAll('[data-send-admin-rep-quote]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [postId, replyId] = btn.getAttribute('data-send-admin-rep-quote').split('::');
+          const box = document.getElementById(`admin_rep_quote_${replyId}`);
+          const input = box.querySelector('input');
+          const sel = box.querySelector('select');
+          const content = input.value.trim();
+          if (!content) return;
+          socket.emit('admin_quote_mention', { postId, replyId, content, asCharKey: sel ? sel.value : 'bakugo' });
+          input.value = '';
+        });
+      });
+
+      listEl.querySelectorAll('[data-send-admin-quo-rep]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [postId, quoteId] = btn.getAttribute('data-send-admin-quo-rep').split('::');
+          const box = document.getElementById(`admin_quo_rep_${quoteId}`);
+          const input = box.querySelector('input');
+          const sel = box.querySelector('select');
+          const content = input.value.trim();
+          if (!content) return;
+          socket.emit('admin_reply_to_quote', { postId, quoteId, content, asCharKey: sel ? sel.value : 'bakugo' });
           input.value = '';
         });
       });
@@ -1852,6 +2133,9 @@
         case 'retweet_reply': return `${actor} 님이 내 멘션을 재게시했습니다 · ${shortTime(n.createdAt)}`;
         case 'like_quote': return `${actor} 님이 내 인용을 마음에 들어 합니다 · ${shortTime(n.createdAt)}`;
         case 'retweet_quote': return `${actor} 님이 내 인용을 재게시했습니다 · ${shortTime(n.createdAt)}`;
+        case 'admin_reply_mention': return `${actor} 님이 내 멘션에 답장했습니다 · ${shortTime(n.createdAt)}`;
+        case 'admin_reply_quote': return `${actor} 님이 내 인용에 답장했습니다 · ${shortTime(n.createdAt)}`;
+        case 'admin_quote_mention': return `${actor} 님이 내 멘션을 인용했습니다 · ${shortTime(n.createdAt)}`;
         default: return `${actor} 님의 알림 · ${shortTime(n.createdAt)}`;
       }
     }
@@ -1859,7 +2143,15 @@
     function renderNotifications() {
       const box = $('notifList');
       const items = notifTab === 'mentions'
-        ? notifications.filter((n) => ['like_reply', 'retweet_reply', 'like_quote', 'retweet_quote'].includes(n.kind))
+        ? notifications.filter((n) => [
+            'like_reply',
+            'retweet_reply',
+            'like_quote',
+            'retweet_quote',
+            'admin_reply_mention',
+            'admin_reply_quote',
+            'admin_quote_mention'
+          ].includes(n.kind))
         : notifications;
 
       if (!items.length) {
@@ -2004,19 +2296,30 @@
             </div>
             <div class="quoted-body">${escapeHtml(post.content || '이미지 게시물')}</div>
           </div>
-          ${qList.map((q) => `
-            <div class="quoted-tweet-box" style="background:#fafafa;">
-              <div class="quoted-header">
-                <strong>${escapeHtml(q.authorName)}</strong>
-                <span>${escapeHtml(q.authorHandle)} · ${shortTime(q.createdAt)}</span>
+          ${qList.map((q) => {
+            const qTarget = q.quotedTarget || {
+              authorName: post.character.name,
+              authorHandle: post.character.handle,
+              isAdminChar: true,
+              content: post.content || '이미지 게시물',
+              createdAt: post.createdAt
+            };
+            return `
+              <div class="quoted-tweet-box" style="background:#fafafa;">
+                <div class="quoted-header">
+                  <strong>${escapeHtml(q.authorName)}</strong>
+                  <span>${escapeHtml(q.authorHandle)} · ${shortTime(q.createdAt)}</span>
+                </div>
+                <div class="quoted-body">${escapeHtml(q.content)}</div>
+                ${q.quotedTarget ? `<div style="margin-top:6px;font-size:12px;color:#536471;">인용 대상: ${escapeHtml(qTarget.authorName)} - ${escapeHtml(qTarget.content)}</div>` : ''}
               </div>
-              <div class="quoted-body">${escapeHtml(q.content)}</div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       `).join('');
     }
 
+    // 익명 건의사항
     $('sendSuggestionBtn').addEventListener('click', () => {
       const text = $('suggestionInput').value.trim();
       if (!text) return;
@@ -2036,6 +2339,92 @@
         <div class="suggestion-item">
           <div style="font-size:11.5px; color:var(--text-sub); margin-bottom:3px;">익명 · ${shortTime(s.createdAt)}</div>
           <div>${escapeHtml(s.content)}</div>
+        </div>
+      `).join('');
+    }
+
+    // 익명 프로필 추천 (최대 2장 + 최대 100자, 관리자만 열람)
+    $('pickPfpRecImgBtn').addEventListener('click', () => {
+      if (pfpRecImages.length >= 2) {
+        alert('이미지는 최대 2장까지만 첨부할 수 있어요.');
+        return;
+      }
+      $('pfpRecFileInput').click();
+    });
+
+    $('pfpRecFileInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const remain = 2 - pfpRecImages.length;
+      if (files.length > remain) {
+        alert('이미지는 최대 2장까지만 첨부할 수 있어 앞의 사진만 추가됩니다.');
+      }
+      files.slice(0, remain).forEach((file) => {
+        compressImageFile(file, 640, 0.85, (dataUrl) => {
+          if (pfpRecImages.length < 2) {
+            pfpRecImages.push(dataUrl);
+            renderPfpRecPreview();
+          }
+        });
+      });
+      e.target.value = '';
+    });
+
+    function renderPfpRecPreview() {
+      const box = $('pfpRecPreviewList');
+      if (!pfpRecImages.length) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = pfpRecImages.map((src, idx) => `
+        <div class="pfp-rec-thumb">
+          <img src="${src}" alt="첨부 ${idx + 1}" />
+          <button type="button" data-rm-pfprec="${idx}">×</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-rm-pfprec]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-rm-pfprec'));
+          pfpRecImages.splice(i, 1);
+          renderPfpRecPreview();
+        });
+      });
+    }
+
+    $('sendPfpRecBtn').addEventListener('click', () => {
+      const text = $('pfpRecInput').value.trim().slice(0, 100);
+      if (!text && pfpRecImages.length === 0) {
+        alert('설명/트위터 링크 또는 이미지를 입력해 주세요!');
+        return;
+      }
+      socket.emit('send_profile_recommendation', {
+        text,
+        images: pfpRecImages
+      });
+      $('pfpRecInput').value = '';
+      pfpRecImages = [];
+      renderPfpRecPreview();
+      alert('익명 프로필 추천이 관리자에게 전달되었어요!');
+    });
+
+    function renderProfileRecommendations() {
+      if (!isAdmin) return;
+      const listEl = $('adminPfpRecList');
+      if (!profileRecommendations.length) {
+        listEl.innerHTML = `<div class="empty-note" style="padding:14px;">접수된 프로필 추천이 없습니다.</div>`;
+        return;
+      }
+      listEl.innerHTML = profileRecommendations.map((item) => `
+        <div class="suggestion-item">
+          <div style="font-size:11.5px; color:var(--text-sub); margin-bottom:4px;">익명 프로필 추천 · ${shortTime(item.createdAt)}</div>
+          ${item.content ? `<div style="word-break:break-all;">${escapeHtml(item.content)}</div>` : ''}
+          ${Array.isArray(item.images) && item.images.length ? `
+            <div class="admin-rec-images">
+              ${item.images.map((imgSrc) => `<a href="${imgSrc}" download="profile-rec.jpg" title="클릭해 저장"><img src="${imgSrc}" alt="추천 이미지" /></a>`).join('')}
+            </div>
+          ` : ''}
         </div>
       `).join('');
     }
