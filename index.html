@@ -33,6 +33,91 @@
       min-height: 100dvh;
     }
 
+    /* 입장 전 주의사항 팝업 */
+    .notice-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 25, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .notice-modal {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 16px 40px rgba(15, 20, 25, 0.18);
+    }
+
+    .notice-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--theme-bg);
+      color: var(--theme);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .notice-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .notice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .notice-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-main);
+      word-break: keep-all;
+    }
+
+    .notice-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--theme);
+      font-weight: 900;
+    }
+
+    .notice-confirm-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 999px;
+      background: var(--theme);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     /* 로그인 화면 */
     .login-shell {
       min-height: 100dvh;
@@ -636,7 +721,6 @@
       cursor: pointer;
     }
 
-    /* 인용 / 멘션 하단 반응 바: 게시물과 동일한 SVG 알티 & 하트 로고 */
     .sub-react-bar { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
 
     .sub-act-btn {
@@ -758,6 +842,20 @@
   </style>
 </head>
 <body>
+  <!-- 입장 전 주의사항 팝업 -->
+  <div class="notice-backdrop" id="entryNoticeModal">
+    <div class="notice-modal">
+      <div class="notice-badge">♥ 안내 및 주의사항</div>
+      <h2 class="notice-title">입장 전 꼭 확인해 주세요!</h2>
+      <ul class="notice-list">
+        <li>이 사이트는 [나의 히어로 아카데미아] 에 나오는 [바쿠고 카츠키 x 미도리야 이즈쿠] CP 를 위한 사이트입니다.</li>
+        <li>아마추어가 만들었으며 왼쪽 프로필 로고를 누르면 익명으로 건의사항을 보낼 수 있습니다. 수정할 부분이 있거나 추가할 사항이 있으면 남겨주세요!</li>
+        <li>업데이트가 이뤄지면 그전에 올라와있던 게시글이 지워집니다. 사이트 최적화를 위한 선택이었으며 조금 더 업데이트를 해보고 사이트가 터지지 않고 잘 운영된다면 업데이트 이후에도 기록이 남을 수 있게 바꿔두겠습니다.</li>
+      </ul>
+      <button type="button" class="notice-confirm-btn" id="closeEntryNoticeBtn">확인하고 입장하기</button>
+    </div>
+  </div>
+
   <!-- 로그인 화면 -->
   <div class="login-shell" id="loginScreen">
     <div class="login-card">
@@ -983,7 +1081,6 @@
   <script>
     const socket = io();
 
-    // 모든 버튼(게시물, 인용, 멘션)에서 똑같이 쓰는 SVG 아이콘
     const ICON_RT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>`;
     const ICON_HEART_OUTLINE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`;
     const ICON_HEART_FILLED = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`;
@@ -1019,6 +1116,12 @@
 
     const $ = (id) => document.getElementById(id);
 
+    // 입장 전 주의사항 팝업 닫기
+    $('closeEntryNoticeBtn').addEventListener('click', () => {
+      $('entryNoticeModal').classList.add('hidden');
+      $('loginPwInput').focus();
+    });
+
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -1045,7 +1148,6 @@
       return v.toLocaleString('ko-KR');
     }
 
-    // 업로드 이미지를 가볍고 안정적인 데이터 URL로 압축
     function compressImageFile(file, maxSize, quality, cb) {
       const reader = new FileReader();
       reader.onload = () => {
@@ -1237,7 +1339,6 @@
       }
     }
 
-    // 관리자 바쿠고/미도리야 프로필 사진 등록
     function bindCharacterAvatarUpload(btnId, fileId, charKey) {
       $(btnId).addEventListener('click', () => $(fileId).click());
       $(fileId).addEventListener('change', (e) => {
