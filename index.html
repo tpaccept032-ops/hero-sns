@@ -59,28 +59,11 @@
       line-height: 1;
     }
 
-    .login-title {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .login-desc {
-      font-size: 13px;
-      color: var(--text-sub);
-      line-height: 1.55;
-      margin-bottom: 22px;
-    }
+    .login-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .login-desc { font-size: 13px; color: var(--text-sub); line-height: 1.55; margin-bottom: 22px; }
 
     .field-group { margin-bottom: 14px; }
-
-    .field-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-    }
+    .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
 
     .field-input {
       width: 100%;
@@ -114,7 +97,6 @@
       display: flex;
     }
 
-    /* 좌측 아이콘 레일 */
     .left-rail {
       width: 72px;
       flex-shrink: 0;
@@ -154,19 +136,10 @@
     }
 
     .rail-btn:hover { background: var(--bg-hover); }
-
-    .rail-btn.active-nav {
-      background: var(--theme-bg);
-      color: var(--theme);
-    }
-
+    .rail-btn.active-nav { background: var(--theme-bg); color: var(--theme); }
     .rail-btn svg { width: 23px; height: 23px; }
 
-    .heart-brand-btn {
-      font-size: 24px;
-      color: var(--theme);
-      line-height: 1;
-    }
+    .heart-brand-btn { font-size: 24px; color: var(--theme); line-height: 1; }
 
     .rail-badge {
       position: absolute;
@@ -197,15 +170,9 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
-    .rail-bottom {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
+    .rail-bottom { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
     .rail-avatar {
       width: 38px;
@@ -221,7 +188,6 @@
       cursor: pointer;
     }
 
-    /* 중앙 메인 컬럼 */
     .main-col {
       flex: 1;
       min-width: 0;
@@ -233,7 +199,6 @@
     .view-panel { display: none; flex-direction: column; flex: 1; }
     .view-panel.active { display: flex; }
 
-    /* 상단 탭 바 */
     .top-tabs {
       position: sticky;
       top: 0;
@@ -261,10 +226,7 @@
       justify-content: center;
     }
 
-    .tab-btn.active {
-      color: var(--text-main);
-      font-weight: 800;
-    }
+    .tab-btn.active { color: var(--text-main); font-weight: 800; }
 
     .tab-btn.active::after {
       content: "";
@@ -322,7 +284,6 @@
       text-decoration: underline;
     }
 
-    /* 작성창 */
     .composer-box {
       padding: 12px 16px 10px;
       border-bottom: 1px solid var(--border);
@@ -348,13 +309,7 @@
     .composer-avatar.deku { background: var(--deku-grad); }
 
     .composer-right { flex: 1; min-width: 0; }
-
-    .composer-char-bar {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
+    .composer-char-bar { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
 
     .char-pill {
       border: 1px solid #e2e8f0;
@@ -420,8 +375,6 @@
       padding-top: 8px;
       border-top: 1px solid var(--border);
     }
-
-    .tool-icons { display: flex; gap: 2px; }
 
     .tool-btn {
       width: 34px;
@@ -514,7 +467,9 @@
       word-break: break-all;
     }
 
-    .sim-3d-btn {
+    .head-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .mini-pill-btn {
       font-size: 10.5px;
       font-weight: 700;
       border: 1px solid #e2e8f0;
@@ -523,6 +478,12 @@
       padding: 2px 7px;
       border-radius: 999px;
       cursor: pointer;
+    }
+
+    .mini-pill-btn.del:hover {
+      border-color: #ef4444;
+      color: #dc2626;
+      background: #fef2f2;
     }
 
     .tweet-text {
@@ -573,6 +534,36 @@
     .act-btn.rt:hover, .act-btn.rt.active { color: var(--green); background: rgba(0, 186, 124, 0.08); }
     .act-btn.like:hover, .act-btn.like.active { color: #f91880; background: rgba(249, 24, 128, 0.08); }
     .act-btn.quote:hover { color: var(--theme); background: var(--theme-bg); }
+
+    /* 1번째 사진 스타일 트위터 인용 카드 */
+    .quoted-tweet-box {
+      margin-top: 6px;
+      margin-bottom: 10px;
+      border: 1px solid #cfd9de;
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+
+    .quoted-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+
+    .quoted-header strong { font-weight: 800; color: var(--text-main); }
+    .quoted-header span { color: var(--text-sub); }
+
+    .quoted-body {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
 
     /* 멘션 / 인용 입력 서랍 */
     .drawer {
@@ -627,7 +618,7 @@
       cursor: pointer;
     }
 
-    /* 3번째 사진 느낌의 멘션 카드 (닉네임 + 좋아요/알티만, 재멘션/북마크 없음) */
+    /* 멘션 카드 (좋아요/알티만, 재멘션/북마크 없음) */
     .mention-list {
       margin-top: 10px;
       border-top: 1px solid var(--border);
@@ -647,10 +638,17 @@
     .mention-top {
       display: flex;
       align-items: center;
-      gap: 5px;
+      justify-content: space-between;
+      gap: 6px;
       font-size: 12.5px;
       margin-bottom: 4px;
+    }
+
+    .mention-top-left {
+      display: flex;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 5px;
     }
 
     .mention-nick { font-weight: 800; color: var(--text-main); }
@@ -664,11 +662,7 @@
       word-break: break-word;
     }
 
-    .mention-react-bar {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .mention-react-bar { display: flex; align-items: center; gap: 14px; }
 
     .mini-react-btn {
       border: none;
@@ -686,36 +680,8 @@
     .mini-react-btn.rt:hover, .mini-react-btn.rt.active { color: var(--green); }
     .mini-react-btn.like:hover, .mini-react-btn.like.active { color: #f91880; }
 
-    /* 인용 모음 */
-    .quote-list {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .quote-box {
-      border: 1px solid #cfd9de;
-      border-radius: 14px;
-      padding: 10px 12px;
-      background: #ffffff;
-    }
-
-    .quote-ref {
-      margin-top: 6px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: #f7f9f9;
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    /* 1번 사진 스타일 알림 화면 */
-    .notif-tabs {
-      display: flex;
-      border-bottom: 1px solid var(--border);
-      height: 46px;
-    }
+    /* 알림 화면 */
+    .notif-tabs { display: flex; border-bottom: 1px solid var(--border); height: 46px; }
 
     .notif-item {
       padding: 13px 16px;
@@ -725,33 +691,17 @@
       align-items: flex-start;
     }
 
-    .notif-item.highlight { background: var(--theme-bg); }
-
-    .notif-heart {
-      color: var(--theme);
-      font-size: 18px;
-      line-height: 1.2;
-      flex-shrink: 0;
-    }
-
+    .notif-item.unread { background: var(--theme-bg); }
+    .notif-heart { color: var(--theme); font-size: 18px; line-height: 1.2; flex-shrink: 0; }
     .notif-title { font-size: 13.5px; line-height: 1.45; }
     .notif-title strong { font-weight: 800; }
-    .notif-snippet {
-      margin-top: 4px;
-      font-size: 12.5px;
-      color: var(--text-sub);
-      word-break: break-word;
-    }
+    .notif-snippet { margin-top: 4px; font-size: 12.5px; color: var(--text-sub); word-break: break-word; }
 
-    /* 2번 사진 스타일 DM(쪽지) 화면 */
-    .dm-layout {
-      display: flex;
-      flex: 1;
-      min-height: 520px;
-    }
+    /* 2번째 사진 스타일 DM 화면 (바쿠고 방 / 미도리야 방 따로따로) */
+    .dm-layout { display: flex; flex: 1; min-height: 520px; }
 
     .dm-sidebar {
-      width: 220px;
+      width: 225px;
       flex-shrink: 0;
       border-right: 1px solid var(--border);
       padding: 12px;
@@ -760,14 +710,9 @@
       gap: 8px;
     }
 
-    .dm-section-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--text-sub);
-      margin-top: 4px;
-    }
+    .dm-label { font-size: 11.5px; font-weight: 800; color: var(--text-sub); margin-top: 4px; }
 
-    .dm-room-card {
+    .dm-room-btn {
       padding: 10px;
       border-radius: 12px;
       border: 1px solid #eff3f4;
@@ -776,28 +721,21 @@
       text-align: left;
     }
 
-    .dm-room-card.active {
+    .dm-room-btn.active {
       background: var(--theme-bg);
       border-color: var(--theme);
     }
 
-    .dm-room-name { font-size: 13px; font-weight: 800; }
-    .dm-room-sub { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; word-break: break-all; }
+    .dm-room-title { font-size: 12.5px; font-weight: 800; }
+    .dm-room-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; word-break: break-all; }
 
-    .dm-chat-pane {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+    .dm-chat-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 
     .dm-chat-top {
       padding: 11px 14px;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
     }
 
     .dm-messages {
@@ -807,7 +745,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      background: #ffffff;
     }
 
     .dm-bubble {
@@ -819,24 +756,10 @@
       word-break: break-word;
     }
 
-    .dm-bubble.mine {
-      align-self: flex-end;
-      background: var(--blue);
-      color: #ffffff;
-    }
+    .dm-bubble.mine { align-self: flex-end; background: var(--blue); color: #ffffff; }
+    .dm-bubble.other { align-self: flex-start; background: #eff3f4; color: var(--text-main); }
 
-    .dm-bubble.other {
-      align-self: flex-start;
-      background: #eff3f4;
-      color: var(--text-main);
-    }
-
-    .dm-sender-tag {
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 2px;
-      opacity: 0.85;
-    }
+    .dm-sender { font-size: 11px; font-weight: 700; margin-bottom: 2px; opacity: 0.85; }
 
     .dm-input-bar {
       padding: 10px 12px;
@@ -867,29 +790,12 @@
     }
 
     /* 설정 화면 */
-    .settings-wrap {
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .setting-card {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      background: #ffffff;
-    }
-
+    .settings-wrap { padding: 18px 16px; display: flex; flex-direction: column; gap: 20px; }
+    .setting-card { border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
     .setting-title { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
     .setting-sub { font-size: 12.5px; color: var(--text-sub); margin-bottom: 12px; line-height: 1.45; }
 
-    .color-presets {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
+    .color-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 
     .color-chip {
       padding: 6px 12px;
@@ -904,12 +810,7 @@
       gap: 6px;
     }
 
-    .color-swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-    }
-
+    .color-swatch { width: 12px; height: 12px; border-radius: 50%; }
     .color-custom-row { display: flex; gap: 8px; align-items: center; }
 
     .color-custom-row input {
@@ -931,45 +832,32 @@
       cursor: pointer;
     }
 
-    .suggestion-list {
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .suggestion-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .suggestion-item { padding: 10px 12px; border-radius: 12px; background: #f7f9f9; font-size: 13px; }
 
-    .suggestion-item {
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #f7f9f9;
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .empty-note {
-      padding: 36px 16px;
-      text-align: center;
-      color: var(--text-sub);
-      font-size: 13.5px;
-    }
-
+    .empty-note { padding: 36px 16px; text-align: center; color: var(--text-sub); font-size: 13.5px; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <!-- 로그인 화면 -->
+  <!-- 로그인 화면 (닉네임 / 아이디 필수 입력) -->
   <div class="login-shell" id="loginScreen">
     <div class="login-card">
       <div class="login-heart">♥</div>
       <h1 class="login-title">히어로 타임라인 입장</h1>
       <p class="login-desc">
-        방문자는 가상 아이디만 입력하고 바로 입장하세요.<br/>
-        특별 코드를 입력하면 관리자 모드로 캐릭터 게시물과 DM 답장이 가능합니다.
+        닉네임과 아이디를 모두 입력해 주세요.<br/>
+        전에 쓰던 닉네임과 아이디로 다시 들어오면 기록이 이어집니다!
       </p>
 
       <div class="field-group">
-        <label class="field-label" for="loginIdInput">가상 아이디</label>
-        <input class="field-input" id="loginIdInput" type="text" placeholder="예: hero_fan01" maxlength="20" />
+        <label class="field-label" for="loginNickInput">닉네임 (필수)</label>
+        <input class="field-input" id="loginNickInput" type="text" placeholder="예: 햄" maxlength="20" required />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="loginIdInput">아이디 (필수)</label>
+        <input class="field-input" id="loginIdInput" type="text" placeholder="예: namereq_uired" maxlength="20" required />
       </div>
 
       <div class="field-group">
@@ -981,52 +869,45 @@
     </div>
   </div>
 
-  <!-- 메인 PC 트위터 화면 -->
+  <!-- 메인 화면 -->
   <div class="pc-layout hidden" id="mainScreen">
     <aside class="left-rail">
       <div class="rail-top">
-        <!-- 1. 맨 위 하트 로고 -->
         <button class="rail-btn heart-brand-btn" id="navHeartHome" type="button" title="홈">♥</button>
 
-        <!-- 2. 홈 모양 -->
         <button class="rail-btn active-nav" id="navHome" type="button" title="홈">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.696L.622 8.807l1.06 1.696L3 9.679V19.5C3 20.881 4.119 22 5.5 22h13c1.381 0 2.5-1.119 2.5-2.5V9.679l1.318.824 1.06-1.696L12 1.696z"/></svg>
         </button>
 
-        <!-- 3. 알림 모양 -->
         <button class="rail-btn" id="navNotif" type="button" title="알림">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
           <span class="rail-badge hidden" id="notifBadge">0</span>
         </button>
 
-        <!-- 4. 말풍선(쪽지) 모양 -->
         <button class="rail-btn" id="navDm" type="button" title="쪽지">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
         </button>
 
-        <!-- 5. 북마크(인용 모음) 모양 -->
         <button class="rail-btn" id="navQuotes" type="button" title="인용 모음">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
         </button>
 
-        <!-- 6. 사람(설정) 모양 -->
         <button class="rail-btn" id="navSettings" type="button" title="설정">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
         </button>
 
-        <!-- 글쓰기 포커스 버튼 -->
         <button class="rail-fab" id="railComposeBtn" type="button" title="게시하기">
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         </button>
       </div>
 
       <div class="rail-bottom">
-        <div class="rail-avatar" id="railAvatar" title="프로필/설정">U</div>
+        <div class="rail-avatar" id="railAvatar" title="설정">U</div>
       </div>
     </aside>
 
     <main class="main-col">
-      <!-- [뷰 1] 홈 타임라인 -->
+      <!-- 홈 타임라인 -->
       <section class="view-panel active" id="viewHome">
         <div class="top-tabs">
           <button type="button" class="tab-btn" id="tabRecommend">추천</button>
@@ -1035,7 +916,8 @@
 
         <div class="status-strip">
           <div>
-            <span id="myHandleLabel">@guest</span>
+            <strong id="myNickLabel">닉네임</strong>
+            <span id="myHandleLabel">@id</span>
             <span class="admin-tag hidden" id="adminTag">관리자</span>
             <span>·</span>
             <span id="onlineLabel">접속 1명</span>
@@ -1043,7 +925,6 @@
           <button type="button" class="exit-link" id="logoutBtn">로그아웃</button>
         </div>
 
-        <!-- 관리자 전용 글쓰기 -->
         <div class="composer-box hidden" id="adminComposer">
           <div class="composer-avatar bakugo" id="composerAvatar" title="클릭해서 캐릭터 변경">爆</div>
           <div class="composer-right">
@@ -1058,11 +939,9 @@
             </div>
             <input type="file" id="imgFileInput" accept="image/*" class="hidden" />
             <div class="composer-toolbar">
-              <div class="tool-icons">
-                <button type="button" class="tool-btn" id="attachImgBtn" title="사진 첨부">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-                </button>
-              </div>
+              <button type="button" class="tool-btn" id="attachImgBtn" title="사진 첨부">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              </button>
               <button type="button" class="post-submit-btn" id="publishBtn">게시하기</button>
             </div>
           </div>
@@ -1071,33 +950,23 @@
         <div id="homeFeedList"></div>
       </section>
 
-      <!-- [뷰 2] 알림 -->
+      <!-- 알림 -->
       <section class="view-panel" id="viewNotif">
-        <div class="page-header">
-          <span>알림</span>
-        </div>
+        <div class="page-header"><span>알림</span></div>
         <div class="notif-tabs">
           <button type="button" class="tab-btn active" id="notifTabAll">전체</button>
-          <button type="button" class="tab-btn" id="notifTabMentions">멘션</button>
+          <button type="button" class="tab-btn" id="notifTabMentions">멘션·인용 반응</button>
         </div>
         <div id="notifList"></div>
       </section>
 
-      <!-- [뷰 3] 쪽지 (DM: 바쿠고 / 미도리야에게 보내기 + 관리자 답장) -->
+      <!-- 쪽지 (바쿠고 방 / 미도리야 방 따로따로) -->
       <section class="view-panel" id="viewDm">
-        <div class="page-header">
-          <span>쪽지</span>
-        </div>
+        <div class="page-header"><span>쪽지</span></div>
         <div class="dm-layout">
           <div class="dm-sidebar" id="dmSidebar"></div>
           <div class="dm-chat-pane">
-            <div class="dm-chat-top">
-              <strong id="dmActiveTitle">대화방 선택</strong>
-              <select class="drawer-select" id="dmCharSelect">
-                <option value="bakugo">大.爆.殺.神 ダイナマイト</option>
-                <option value="deku">デク</option>
-              </select>
-            </div>
+            <div class="dm-chat-top" id="dmActiveTitle">대화방 선택</div>
             <div class="dm-messages" id="dmMessages"></div>
             <div class="dm-input-bar">
               <input type="text" id="dmTextInput" placeholder="쪽지 보내기..." maxlength="400" />
@@ -1107,23 +976,19 @@
         </div>
       </section>
 
-      <!-- [뷰 4] 북마크(인용 모음: 내가 한 인용 & 인용이 달린 글) -->
+      <!-- 인용 모음 -->
       <section class="view-panel" id="viewQuotes">
-        <div class="page-header">
-          <span>인용 모음</span>
-        </div>
+        <div class="page-header"><span>인용 모음</span></div>
         <div id="quotesArchiveList"></div>
       </section>
 
-      <!-- [뷰 5] 설정 (UI 색상코드 변경 + 관리자용 익명 건의사항) -->
+      <!-- 설정 -->
       <section class="view-panel" id="viewSettings">
-        <div class="page-header">
-          <span>설정</span>
-        </div>
+        <div class="page-header"><span>설정</span></div>
         <div class="settings-wrap">
           <div class="setting-card">
             <div class="setting-title">UI 포인트 컬러 설정</div>
-            <div class="setting-sub">원하는 색상 코드를 누르거나 직접 입력하면 내 화면 색만 변경됩니다.</div>
+            <div class="setting-sub">원하는 색상 코드를 누르거나 직접 입력하면 내 화면 색만 바뀝니다.</div>
             <div class="color-presets">
               <button type="button" class="color-chip" data-color="#f48fb1"><span class="color-swatch" style="background:#f48fb1;"></span>핑크</button>
               <button type="button" class="color-chip" data-color="#ff7b00"><span class="color-swatch" style="background:#ff7b00;"></span>바쿠고 오렌지</button>
@@ -1144,7 +1009,6 @@
               <input type="text" id="suggestionInput" placeholder="건의할 내용을 입력하세요..." maxlength="500" />
               <button type="button" class="drawer-send" id="sendSuggestionBtn">보내기</button>
             </div>
-
             <div class="hidden" id="adminSuggestionBox">
               <div class="setting-title" style="margin-top:18px; font-size:13.5px;">관리자 전용 건의함</div>
               <div class="suggestion-list" id="suggestionList"></div>
@@ -1160,8 +1024,8 @@
     const socket = io();
 
     let isAdmin = false;
-    let myName = '익명 유저';
-    let myHandle = '@guest';
+    let myName = '';
+    let myHandle = '';
     let homeTab = 'following';
     let notifTab = 'all';
     let composerChar = 'bakugo';
@@ -1169,9 +1033,14 @@
 
     let posts = [];
     let notifications = [];
-    let dmThreads = {};
+    let dmRooms = {};
     let suggestions = [];
-    let activeDmThreadKey = '';
+
+    // 방문자용 DM 선택: 'bakugo' | 'deku'
+    let userSelectedChar = 'bakugo';
+    // 관리자용 DM 선택: { userHandle, charKey }
+    let adminSelectedUserHandle = '';
+    let adminSelectedChar = 'bakugo';
 
     const postLiked = new Set();
     const postRt = new Set();
@@ -1208,7 +1077,7 @@
       return v.toLocaleString('ko-KR');
     }
 
-    // UI 색상코드 적용 (개인별)
+    // 색상코드 테마
     function applyThemeColor(hex) {
       const clean = String(hex || '').trim();
       if (!/^#[0-9a-fA-F]{6}$/.test(clean)) return;
@@ -1231,14 +1100,11 @@
     $('applyHexBtn').addEventListener('click', () => {
       let val = $('customHexInput').value.trim();
       if (!val.startsWith('#')) val = '#' + val;
-      if (/^#[0-9a-fA-F]{6}$/.test(val)) {
-        applyThemeColor(val);
-      } else {
-        alert('6자리 헥스 색상코드(예: #f48fb1)를 입력해 주세요.');
-      }
+      if (/^#[0-9a-fA-F]{6}$/.test(val)) applyThemeColor(val);
+      else alert('6자리 헥스 색상코드(예: #f48fb1)를 입력해 주세요.');
     });
 
-    // 좌측 메뉴 화면 전환
+    // 화면 전환 및 알림 읽음 처리
     function switchView(viewId, navBtnId) {
       document.querySelectorAll('.view-panel').forEach((p) => p.classList.remove('active'));
       $(viewId).classList.add('active');
@@ -1246,7 +1112,10 @@
       document.querySelectorAll('.rail-btn').forEach((b) => b.classList.remove('active-nav'));
       if (navBtnId && $(navBtnId)) $(navBtnId).classList.add('active-nav');
 
-      if (viewId === 'viewNotif') renderNotifications();
+      if (viewId === 'viewNotif') {
+        socket.emit('mark_notifications_read');
+        renderNotifications();
+      }
       if (viewId === 'viewDm') renderDmView();
       if (viewId === 'viewQuotes') renderQuotesArchive();
       if (viewId === 'viewSettings') renderSuggestions();
@@ -1259,21 +1128,29 @@
     $('navQuotes').addEventListener('click', () => switchView('viewQuotes', 'navQuotes'));
     $('navSettings').addEventListener('click', () => switchView('viewSettings', 'navSettings'));
     $('railAvatar').addEventListener('click', () => switchView('viewSettings', 'navSettings'));
-
     $('railComposeBtn').addEventListener('click', () => {
       switchView('viewHome', 'navHome');
       if (isAdmin) $('postInput').focus();
     });
 
-    // 로그인 / 로그아웃
+    // 필수 입력 로그인
     function doLogin() {
-      socket.emit('login', {
-        userId: $('loginIdInput').value.trim(),
-        password: $('loginPwInput').value
-      });
+      const nickname = $('loginNickInput').value.trim();
+      const userId = $('loginIdInput').value.trim();
+      const password = $('loginPwInput').value;
+
+      if (!nickname || !userId) {
+        alert('닉네임과 아이디를 모두 입력해야 입장할 수 있어요!');
+        return;
+      }
+
+      socket.emit('login', { nickname, userId, password });
     }
 
+    socket.on('login_error', (msg) => alert(msg));
+
     $('enterBtn').addEventListener('click', doLogin);
+    $('loginNickInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
     $('loginIdInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
     $('loginPwInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
 
@@ -1288,11 +1165,26 @@
       $('onlineLabel').textContent = `접속 ${cnt}명`;
     });
 
+    function hydrateAccountSets(acc) {
+      postLiked.clear(); postRt.clear();
+      replyLiked.clear(); replyRt.clear();
+      quoteLiked.clear(); quoteRt.clear();
+
+      if (!acc) return;
+      (acc.likedPosts || []).forEach((id) => postLiked.add(id));
+      (acc.rtPosts || []).forEach((id) => postRt.add(id));
+      (acc.likedReplies || []).forEach((id) => replyLiked.add(id));
+      (acc.rtReplies || []).forEach((id) => replyRt.add(id));
+      (acc.likedQuotes || []).forEach((id) => quoteLiked.add(id));
+      (acc.rtQuotes || []).forEach((id) => quoteRt.add(id));
+    }
+
     socket.on('login_success', (data) => {
       isAdmin = Boolean(data.isAdmin);
-      myName = data.userName || '익명 유저';
-      myHandle = data.userHandle || '@guest';
+      myName = data.userName;
+      myHandle = data.userHandle;
 
+      $('myNickLabel').textContent = myName;
       $('myHandleLabel').textContent = myHandle;
       $('railAvatar').textContent = myName.slice(0, 1).toUpperCase();
 
@@ -1302,14 +1194,14 @@
 
       posts = Array.isArray(data.posts) ? data.posts : [];
       notifications = Array.isArray(data.notifications) ? data.notifications : [];
-      dmThreads = data.dmThreads && typeof data.dmThreads === 'object' ? data.dmThreads : {};
+      dmRooms = data.dmRooms && typeof data.dmRooms === 'object' ? data.dmRooms : {};
       suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
 
-      if (!isAdmin) {
-        activeDmThreadKey = myHandle;
-      } else {
-        const keys = Object.keys(dmThreads);
-        activeDmThreadKey = keys[0] || '';
+      hydrateAccountSets(data.account);
+
+      const userKeys = Object.keys(dmRooms);
+      if (!adminSelectedUserHandle || !dmRooms[adminSelectedUserHandle]) {
+        adminSelectedUserHandle = userKeys[0] || '';
       }
 
       $('loginScreen').classList.add('hidden');
@@ -1318,16 +1210,13 @@
       renderAll();
     });
 
-    socket.on('sync_store', (payload) => {
+    socket.on('sync_personalized', (payload) => {
       if (payload.posts) posts = payload.posts;
       if (payload.notifications) notifications = payload.notifications;
-      if (payload.dmThreads) dmThreads = payload.dmThreads;
+      if (payload.dmRooms) dmRooms = payload.dmRooms;
+      if (payload.account) hydrateAccountSets(payload.account);
+      if (payload.suggestions) suggestions = payload.suggestions;
       renderAll();
-    });
-
-    socket.on('sync_dm', (threads) => {
-      dmThreads = threads || {};
-      renderDmView();
     });
 
     socket.on('sync_suggestions', (list) => {
@@ -1346,15 +1235,16 @@
 
     function updateNotifBadge() {
       const badge = $('notifBadge');
-      if (notifications.length > 0) {
-        badge.textContent = notifications.length > 99 ? '99+' : String(notifications.length);
+      const unreadCount = notifications.filter((n) => !n.read).length;
+      if (unreadCount > 0) {
+        badge.textContent = unreadCount > 99 ? '99+' : String(unreadCount);
         badge.classList.remove('hidden');
       } else {
         badge.classList.add('hidden');
       }
     }
 
-    // 홈 탭 & 글쓰기
+    // 홈 탭 & 작성
     $('tabRecommend').addEventListener('click', () => {
       homeTab = 'recommend';
       $('tabRecommend').classList.add('active');
@@ -1433,14 +1323,14 @@
       if (!isAdmin) return '';
       return `
         <select class="drawer-select">
-          <option value="">내 아이디로 작성</option>
+          <option value="">내 닉네임으로 작성</option>
           <option value="bakugo">大.爆.殺.神 ダイナマイト</option>
           <option value="deku">デク</option>
         </select>
       `;
     }
 
-    // 홈 타임라인 렌더링 (3번 사진 스타일 멘션: 닉네임 + 좋아요/알티만, 재멘션/북마크 없음)
+    // 홈 타임라인 렌더링
     function renderHomeFeed() {
       const listEl = $('homeFeedList');
       listEl.innerHTML = '';
@@ -1461,10 +1351,13 @@
           return `
             <div class="mention-card">
               <div class="mention-top">
-                <span class="mention-nick">${escapeHtml(rep.authorName)}</span>
-                ${rep.isAdminChar ? '<span class="theme-verified">✓</span>' : ''}
-                <span class="mention-handle">${escapeHtml(rep.authorHandle)}</span>
-                <span class="mention-time">· ${shortTime(rep.createdAt)}</span>
+                <div class="mention-top-left">
+                  <span class="mention-nick">${escapeHtml(rep.authorName)}</span>
+                  ${rep.isAdminChar ? '<span class="theme-verified">✓</span>' : ''}
+                  <span class="mention-handle">${escapeHtml(rep.authorHandle)}</span>
+                  <span class="mention-time">· ${shortTime(rep.createdAt)}</span>
+                </div>
+                ${isAdmin ? `<button type="button" class="mini-pill-btn del" data-del-rep="${post.id}::${rep.id}">삭제</button>` : ''}
               </div>
               <div class="mention-body">${escapeHtml(rep.content)}</div>
               <div class="mention-react-bar">
@@ -1479,23 +1372,32 @@
           `;
         }).join('');
 
+        // 1번째 사진 스타일의 진짜 트위터 인용 카드
         const quotesHtml = (post.quotes || []).map((q) => {
           const qLiked = quoteLiked.has(q.id);
           const qRt = quoteRt.has(q.id);
           return `
-            <div class="quote-box">
-              <div class="mention-top">
-                <span class="mention-nick">${escapeHtml(q.authorName)}</span>
-                ${q.isAdminChar ? '<span class="theme-verified">✓</span>' : ''}
-                <span class="mention-handle">${escapeHtml(q.authorHandle)}</span>
-                <span class="mention-time">· ${shortTime(q.createdAt)}</span>
+            <div class="tweet-item" style="padding:10px 0 6px; border-bottom:none;">
+              <div class="tweet-head" style="margin-bottom:4px;">
+                <div class="tweet-author-wrap">
+                  <span class="author-name">${escapeHtml(q.authorName)}</span>
+                  ${q.isAdminChar ? '<span class="theme-verified">✓</span>' : ''}
+                  <span class="author-handle">${escapeHtml(q.authorHandle)}</span>
+                  <span class="tweet-time">· ${shortTime(q.createdAt)}</span>
+                </div>
+                ${isAdmin ? `<button type="button" class="mini-pill-btn del" data-del-quo="${post.id}::${q.id}">삭제</button>` : ''}
               </div>
-              <div style="font-size:13.5px; margin-top:3px;">${escapeHtml(q.content)}</div>
-              <div class="quote-ref">
-                <strong>${escapeHtml(post.character.name)}</strong> ${escapeHtml(post.character.handle)}<br/>
-                ${escapeHtml(post.content)}
+              <div class="tweet-text" style="margin-bottom:6px; font-size:14px;">${escapeHtml(q.content)}</div>
+              <div class="quoted-tweet-box">
+                <div class="quoted-header">
+                  <strong>${escapeHtml(post.character.name)}</strong>
+                  <span class="theme-verified">✓</span>
+                  <span>${escapeHtml(post.character.handle)}</span>
+                  <span>· ${shortTime(post.createdAt)}</span>
+                </div>
+                <div class="quoted-body">${escapeHtml(post.content || '이미지 게시물')}</div>
               </div>
-              <div class="mention-react-bar" style="margin-top:6px;">
+              <div class="mention-react-bar">
                 <button type="button" class="mini-react-btn rt ${qRt ? 'active' : ''}" data-quo-rt="${post.id}::${q.id}">
                   🔁 <span>${fmtNum(q.retweets)}</span>
                 </button>
@@ -1520,7 +1422,10 @@
                   <span class="author-handle">${escapeHtml(post.character.handle)}</span>
                   <span class="tweet-time">· ${shortTime(post.createdAt)}</span>
                 </div>
-                ${isAdmin && !post.boostApplied ? `<button type="button" class="sim-3d-btn" data-sim3d="${post.id}">3일 경과 테스트</button>` : ''}
+                <div class="head-actions">
+                  ${isAdmin && !post.boostApplied ? `<button type="button" class="mini-pill-btn" data-sim3d="${post.id}">3일 경과</button>` : ''}
+                  ${isAdmin ? `<button type="button" class="mini-pill-btn del" data-del-post="${post.id}">삭제</button>` : ''}
+                </div>
               </div>
 
               ${post.content ? `<div class="tweet-text">${escapeHtml(post.content)}</div>` : ''}
@@ -1575,7 +1480,7 @@
                 </div>
               </div>
 
-              ${quotesHtml ? `<div class="quote-list">${quotesHtml}</div>` : ''}
+              ${quotesHtml}
               ${mentionsHtml ? `<div class="mention-list">${mentionsHtml}</div>` : ''}
             </div>
           </div>
@@ -1594,7 +1499,6 @@
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-post-like');
           const next = !postLiked.has(id);
-          if (next) postLiked.add(id); else postLiked.delete(id);
           socket.emit('toggle_like', { postId: id, active: next });
         });
       });
@@ -1603,7 +1507,6 @@
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-post-rt');
           const next = !postRt.has(id);
-          if (next) postRt.add(id); else postRt.delete(id);
           socket.emit('toggle_retweet', { postId: id, active: next });
         });
       });
@@ -1638,7 +1541,6 @@
         btn.addEventListener('click', () => {
           const [postId, replyId] = btn.getAttribute('data-rep-like').split('::');
           const next = !replyLiked.has(replyId);
-          if (next) replyLiked.add(replyId); else replyLiked.delete(replyId);
           socket.emit('react_reply', { postId, replyId, type: 'like', active: next });
         });
       });
@@ -1647,7 +1549,6 @@
         btn.addEventListener('click', () => {
           const [postId, replyId] = btn.getAttribute('data-rep-rt').split('::');
           const next = !replyRt.has(replyId);
-          if (next) replyRt.add(replyId); else replyRt.delete(replyId);
           socket.emit('react_reply', { postId, replyId, type: 'retweet', active: next });
         });
       });
@@ -1656,7 +1557,6 @@
         btn.addEventListener('click', () => {
           const [postId, quoteId] = btn.getAttribute('data-quo-like').split('::');
           const next = !quoteLiked.has(quoteId);
-          if (next) quoteLiked.add(quoteId); else quoteLiked.delete(quoteId);
           socket.emit('react_quote', { postId, quoteId, type: 'like', active: next });
         });
       });
@@ -1665,8 +1565,33 @@
         btn.addEventListener('click', () => {
           const [postId, quoteId] = btn.getAttribute('data-quo-rt').split('::');
           const next = !quoteRt.has(quoteId);
-          if (next) quoteRt.add(quoteId); else quoteRt.delete(quoteId);
           socket.emit('react_quote', { postId, quoteId, type: 'retweet', active: next });
+        });
+      });
+
+      listEl.querySelectorAll('[data-del-post]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (confirm('이 게시물을 삭제할까요?')) {
+            socket.emit('delete_post', btn.getAttribute('data-del-post'));
+          }
+        });
+      });
+
+      listEl.querySelectorAll('[data-del-rep]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [postId, replyId] = btn.getAttribute('data-del-rep').split('::');
+          if (confirm('이 멘션을 삭제할까요?')) {
+            socket.emit('delete_reply', { postId, replyId });
+          }
+        });
+      });
+
+      listEl.querySelectorAll('[data-del-quo]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [postId, quoteId] = btn.getAttribute('data-del-quo').split('::');
+          if (confirm('이 인용을 삭제할까요?')) {
+            socket.emit('delete_quote', { postId, quoteId });
+          }
         });
       });
 
@@ -1675,7 +1600,7 @@
       });
     }
 
-    // 1번 사진 느낌 알림 렌더링
+    // 알림 렌더링
     $('notifTabAll').addEventListener('click', () => {
       notifTab = 'all';
       $('notifTabAll').classList.add('active');
@@ -1693,22 +1618,19 @@
     function describeNotif(n) {
       const actor = `<strong>${escapeHtml(n.actorName)}</strong>`;
       switch (n.kind) {
-        case 'like_post': return `${actor} 님이 게시물을 마음에 들어 합니다 · ${shortTime(n.createdAt)}`;
-        case 'retweet_post': return `${actor} 님이 게시물을 재게시했습니다 · ${shortTime(n.createdAt)}`;
-        case 'reply': return `${actor} 님이 멘션을 남겼습니다 · ${shortTime(n.createdAt)}`;
-        case 'like_reply': return `${actor} 님이 멘션을 마음에 들어 합니다 · ${shortTime(n.createdAt)}`;
-        case 'retweet_reply': return `${actor} 님이 멘션을 재게시했습니다 · ${shortTime(n.createdAt)}`;
-        case 'quote': return `${actor} 님이 게시물을 인용했습니다 · ${shortTime(n.createdAt)}`;
-        case 'like_quote': return `${actor} 님이 인용을 마음에 들어 합니다 · ${shortTime(n.createdAt)}`;
-        case 'retweet_quote': return `${actor} 님이 인용을 재게시했습니다 · ${shortTime(n.createdAt)}`;
-        default: return `${actor} 님의 반응 · ${shortTime(n.createdAt)}`;
+        case 'char_post': return `${actor} 님이 새 게시물을 올렸습니다 · ${shortTime(n.createdAt)}`;
+        case 'like_reply': return `${actor} 님이 내 멘션을 마음에 들어 합니다 · ${shortTime(n.createdAt)}`;
+        case 'retweet_reply': return `${actor} 님이 내 멘션을 재게시했습니다 · ${shortTime(n.createdAt)}`;
+        case 'like_quote': return `${actor} 님이 내 인용을 마음에 들어 합니다 · ${shortTime(n.createdAt)}`;
+        case 'retweet_quote': return `${actor} 님이 내 인용을 재게시했습니다 · ${shortTime(n.createdAt)}`;
+        default: return `${actor} 님의 알림 · ${shortTime(n.createdAt)}`;
       }
     }
 
     function renderNotifications() {
       const box = $('notifList');
       const items = notifTab === 'mentions'
-        ? notifications.filter((n) => ['reply', 'quote', 'like_reply', 'retweet_reply', 'like_quote', 'retweet_quote'].includes(n.kind))
+        ? notifications.filter((n) => ['like_reply', 'retweet_reply', 'like_quote', 'retweet_quote'].includes(n.kind))
         : notifications;
 
       if (!items.length) {
@@ -1716,8 +1638,8 @@
         return;
       }
 
-      box.innerHTML = items.map((n, idx) => `
-        <div class="notif-item ${idx === 0 ? 'highlight' : ''}">
+      box.innerHTML = items.map((n) => `
+        <div class="notif-item ${!n.read ? 'unread' : ''}">
           <div class="notif-heart">♥</div>
           <div>
             <div class="notif-title">${describeNotif(n)}</div>
@@ -1727,83 +1649,121 @@
       `).join('');
     }
 
-    // 2번 사진 느낌 DM 창 렌더링
+    // 2번째 사진 느낌 DM 창 (바쿠고 방 / 미도리야 방 각각 따로따로)
     function renderDmView() {
       const side = $('dmSidebar');
       side.innerHTML = '';
 
       if (!isAdmin) {
-        side.innerHTML = `
-          <div class="dm-section-label">보낼 대상 선택</div>
-          <div class="dm-room-card active">
-            <div class="dm-room-name">大.爆.殺.神 ダイナマイト / デク</div>
-            <div class="dm-room-sub">우측 드롭다운에서 골라 보내기</div>
-          </div>
-        `;
-        $('dmActiveTitle').textContent = `${myName} (${myHandle}) 쪽지함`;
-        activeDmThreadKey = myHandle;
+        side.innerHTML = `<div class="dm-label">캐릭터 쪽지방</div>`;
+        [
+          { key: 'bakugo', name: '大.爆.殺.神 ダイナマイト', sub: '@GreatExplosionMurderGodDynamite' },
+          { key: 'deku', name: 'デク', sub: '@DEKU' }
+        ].forEach((ch) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `dm-room-btn ${userSelectedChar === ch.key ? 'active' : ''}`;
+          btn.innerHTML = `
+            <div class="dm-room-title">${escapeHtml(ch.name)}</div>
+            <div class="dm-room-sub">${escapeHtml(ch.sub)}</div>
+          `;
+          btn.onclick = () => {
+            userSelectedChar = ch.key;
+            renderDmView();
+          };
+          side.appendChild(btn);
+        });
+
+        const charTitle = userSelectedChar === 'deku'
+          ? 'デク (@DEKU) 쪽지방'
+          : '大.爆.殺.神 ダイナマイト (@GreatExplosionMurderGodDynamite) 쪽지방';
+        $('dmActiveTitle').textContent = charTitle;
+
+        const myRoom = dmRooms[myHandle] || { bakugo: [], deku: [] };
+        const msgs = myRoom[userSelectedChar] || [];
+        renderDmBubbleList(msgs, 'user');
       } else {
-        side.innerHTML = `<div class="dm-section-label">방문자 쪽지 목록</div>`;
-        const keys = Object.keys(dmThreads);
+        side.innerHTML = `<div class="dm-label">방문자 목록</div>`;
+        const keys = Object.keys(dmRooms);
         if (!keys.length) {
-          side.innerHTML += `<div class="dm-room-sub">아직 온 쪽지가 없습니다.</div>`;
-        } else {
-          if (!activeDmThreadKey || !dmThreads[activeDmThreadKey]) {
-            activeDmThreadKey = keys[0];
-          }
-          keys.forEach((k) => {
-            const th = dmThreads[k];
-            const card = document.createElement('button');
-            card.type = 'button';
-            card.className = `dm-room-card ${k === activeDmThreadKey ? 'active' : ''}`;
-            card.innerHTML = `
-              <div class="dm-room-name">${escapeHtml(th.userName)}</div>
-              <div class="dm-room-sub">${escapeHtml(th.userHandle)}</div>
-            `;
-            card.onclick = () => {
-              activeDmThreadKey = k;
-              renderDmView();
-            };
-            side.appendChild(card);
-          });
+          side.innerHTML += `<div class="dm-room-sub">아직 쪽지 보낸 방문자가 없습니다.</div>`;
+          $('dmActiveTitle').textContent = '방문자 선택';
+          $('dmMessages').innerHTML = `<div class="empty-note">방문자 쪽지가 오면 여기서 답장할 수 있어요.</div>`;
+          return;
         }
 
-        const currentThread = dmThreads[activeDmThreadKey];
-        $('dmActiveTitle').textContent = currentThread
-          ? `${currentThread.userName} (${currentThread.userHandle})`
-          : '방문자 선택';
+        if (!adminSelectedUserHandle || !dmRooms[adminSelectedUserHandle]) {
+          adminSelectedUserHandle = keys[0];
+        }
+
+        keys.forEach((k) => {
+          const rm = dmRooms[k];
+          const uBtn = document.createElement('button');
+          uBtn.type = 'button';
+          uBtn.className = `dm-room-btn ${adminSelectedUserHandle === k ? 'active' : ''}`;
+          uBtn.innerHTML = `
+            <div class="dm-room-title">${escapeHtml(rm.userName)}</div>
+            <div class="dm-room-sub">${escapeHtml(rm.userHandle)}</div>
+          `;
+          uBtn.onclick = () => {
+            adminSelectedUserHandle = k;
+            renderDmView();
+          };
+          side.appendChild(uBtn);
+        });
+
+        const subBar = document.createElement('div');
+        subBar.className = 'dm-label';
+        subBar.textContent = '답장할 캐릭터 방';
+        side.appendChild(subBar);
+
+        [
+          { key: 'bakugo', name: '바쿠고 쪽지방' },
+          { key: 'deku', name: '미도리야 쪽지방' }
+        ].forEach((c) => {
+          const cBtn = document.createElement('button');
+          cBtn.type = 'button';
+          cBtn.className = `dm-room-btn ${adminSelectedChar === c.key ? 'active' : ''}`;
+          cBtn.innerHTML = `<div class="dm-room-title">${escapeHtml(c.name)}</div>`;
+          cBtn.onclick = () => {
+            adminSelectedChar = c.key;
+            renderDmView();
+          };
+          side.appendChild(cBtn);
+        });
+
+        const curRoom = dmRooms[adminSelectedUserHandle];
+        const cLabel = adminSelectedChar === 'deku' ? 'デク' : '大.爆.殺.神 ダイナマイト';
+        $('dmActiveTitle').textContent = `${curRoom.userName} (${curRoom.userHandle}) · ${cLabel} 방`;
+        renderDmBubbleList((curRoom && curRoom[adminSelectedChar]) || [], 'admin');
       }
+    }
 
-      const msgBox = $('dmMessages');
-      const thread = dmThreads[activeDmThreadKey];
-      const msgs = thread && Array.isArray(thread.messages) ? thread.messages : [];
-
+    function renderDmBubbleList(msgs, mode) {
+      const box = $('dmMessages');
       if (!msgs.length) {
-        msgBox.innerHTML = `<div class="empty-note">바쿠고나 미도리야에게 첫 쪽지를 보내보세요!</div>`;
+        box.innerHTML = `<div class="empty-note">이 방의 첫 쪽지를 보내보세요!</div>`;
         return;
       }
 
-      msgBox.innerHTML = msgs.map((m) => {
-        const isMine = isAdmin ? m.senderType === 'admin_char' : m.senderType === 'user';
-        const subLabel = m.senderType === 'admin_char'
-          ? `${m.senderName} (${m.senderHandle})`
-          : `${m.senderName} → ${m.targetCharName || '캐릭터'}`;
+      box.innerHTML = msgs.map((m) => {
+        const isMine = mode === 'admin' ? m.senderType === 'admin_char' : m.senderType === 'user';
         return `
           <div class="dm-bubble ${isMine ? 'mine' : 'other'}">
-            <div class="dm-sender-tag">${escapeHtml(subLabel)}</div>
+            <div class="dm-sender">${escapeHtml(m.senderName)} (${escapeHtml(m.senderHandle)})</div>
             <div>${escapeHtml(m.text)}</div>
           </div>
         `;
       }).join('');
-      msgBox.scrollTop = msgBox.scrollHeight;
+      box.scrollTop = box.scrollHeight;
     }
 
     function sendDmMessage() {
       const text = $('dmTextInput').value.trim();
       if (!text) return;
       socket.emit('send_dm', {
-        targetHandle: activeDmThreadKey,
-        charKey: $('dmCharSelect').value,
+        targetHandle: isAdmin ? adminSelectedUserHandle : myHandle,
+        charKey: isAdmin ? adminSelectedChar : userSelectedChar,
         text
       });
       $('dmTextInput').value = '';
@@ -1812,50 +1772,50 @@
     $('dmSendBtn').addEventListener('click', sendDmMessage);
     $('dmTextInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendDmMessage(); });
 
-    // 북마크(인용 모음): 내가 한 인용 & 인용이 달린 원본 글
+    // 인용 모음 (내가 한 인용 & 인용이 달린 원본 글)
     function renderQuotesArchive() {
       const box = $('quotesArchiveList');
-      const rows = [];
+      const entries = [];
 
       posts.forEach((post) => {
         const qList = post.quotes || [];
-        const myQuotedHere = qList.some((q) => q.authorHandle === myHandle);
-        if (qList.length > 0 || myQuotedHere) {
-          rows.push({ post, qList });
+        const hasMyQuote = qList.some((q) => q.authorHandle === myHandle);
+        if (qList.length > 0 || hasMyQuote) {
+          entries.push({ post, qList });
         }
       });
 
-      if (!rows.length) {
+      if (!entries.length) {
         box.innerHTML = `<div class="empty-note">아직 인용된 게시물이 없어요.</div>`;
         return;
       }
 
-      box.innerHTML = rows.map(({ post, qList }) => `
+      box.innerHTML = entries.map(({ post, qList }) => `
         <div class="tweet-item">
-          <div style="font-size:12px; color:var(--text-sub); margin-bottom:6px; font-weight:700;">
-            인용 ${qList.length}개 달린 원본 게시물
+          <div class="quoted-tweet-box" style="margin-top:0; margin-bottom:10px;">
+            <div class="quoted-header">
+              <strong>${escapeHtml(post.character.name)}</strong>
+              <span>${escapeHtml(post.character.handle)} · ${shortTime(post.createdAt)}</span>
+            </div>
+            <div class="quoted-body">${escapeHtml(post.content || '이미지 게시물')}</div>
           </div>
-          <div class="quote-ref" style="margin-top:0; margin-bottom:10px;">
-            <strong>${escapeHtml(post.character.name)}</strong> ${escapeHtml(post.character.handle)}<br/>
-            ${escapeHtml(post.content || '이미지 게시물')}
-          </div>
-          <div class="quote-list">
-            ${qList.map((q) => `
-              <div class="quote-box">
-                <div class="mention-top">
+          ${qList.map((q) => `
+            <div class="mention-card" style="margin-bottom:8px;">
+              <div class="mention-top">
+                <div class="mention-top-left">
                   <span class="mention-nick">${escapeHtml(q.authorName)}</span>
                   <span class="mention-handle">${escapeHtml(q.authorHandle)}</span>
                   <span class="mention-time">· ${shortTime(q.createdAt)}</span>
                 </div>
-                <div style="font-size:13.5px; margin-top:3px;">${escapeHtml(q.content)}</div>
               </div>
-            `).join('')}
-          </div>
+              <div class="mention-body" style="margin-bottom:0;">${escapeHtml(q.content)}</div>
+            </div>
+          `).join('')}
         </div>
       `).join('');
     }
 
-    // 익명 건의사항 전송 및 관리자 열람
+    // 익명 건의사항
     $('sendSuggestionBtn').addEventListener('click', () => {
       const text = $('suggestionInput').value.trim();
       if (!text) return;
@@ -1868,7 +1828,7 @@
       if (!isAdmin) return;
       const listEl = $('suggestionList');
       if (!suggestions.length) {
-        listEl.innerHTML = `<div class="empty-note" style="padding:14px;">아직 접수된 익명 건의사항이 없습니다.</div>`;
+        listEl.innerHTML = `<div class="empty-note" style="padding:14px;">접수된 익명 건의사항이 없습니다.</div>`;
         return;
       }
       listEl.innerHTML = suggestions.map((s) => `

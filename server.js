@@ -75,10 +75,14 @@ function createInitialStore() {
         quotes: []
       }
     ],
-    notifications: [],
-    // dmThreads[userHandle] = { userName, userHandle, messages: [{ id, senderType, senderName, senderHandle, charKey, text, createdAt }] }
-    dmThreads: {},
-    suggestions: []
+    // userNotifications[handle] = [{ id, kind, actorName, actorHandle, snippet, createdAt, read }]
+    userNotifications: {},
+    // dmRooms[userHandle] = { userName, userHandle, bakugo: [...msgs], deku: [...msgs] }
+    dmRooms: {},
+    // suggestions = [{ id, content, createdAt }]
+    suggestions: [],
+    // accounts["nickname::@handle"] = { nickname, handle, isAdmin, likedPosts, rtPosts, likedReplies, rtReplies, likedQuotes, rtQuotes }
+    accounts: {}
   };
 }
 
@@ -90,26 +94,11 @@ function loadStore() {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.posts)) {
         return {
-          posts: parsed.posts.map((p) => ({
-            ...p,
-            replies: Array.isArray(p.replies)
-              ? p.replies.map((r) => ({
-                  ...r,
-                  likes: typeof r.likes === 'number' ? r.likes : 0,
-                  retweets: typeof r.retweets === 'number' ? r.retweets : 0
-                }))
-              : [],
-            quotes: Array.isArray(p.quotes)
-              ? p.quotes.map((q) => ({
-                  ...q,
-                  likes: typeof q.likes === 'number' ? q.likes : 0,
-                  retweets: typeof q.retweets === 'number' ? q.retweets : 0
-                }))
-              : []
-          })),
-          notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
-          dmThreads: parsed.dmThreads && typeof parsed.dmThreads === 'object' ? parsed.dmThreads : {},
-          suggestions: Array.isArray(parsed.suggestions) ? parsed.suggestions : []
+          posts: parsed.posts,
+          userNotifications: parsed.userNotifications && typeof parsed.userNotifications === 'object' ? parsed.userNotifications : {},
+          dmRooms: parsed.dmRooms && typeof parsed.dmRooms === 'object' ? parsed.dmRooms : {},
+          suggestions: Array.isArray(parsed.suggestions) ? parsed.suggestions : [],
+          accounts: parsed.accounts && typeof parsed.accounts === 'object' ? parsed.accounts : {}
         };
       }
     }
@@ -125,15 +114,52 @@ function saveStore() {
   } catch (e) {}
 }
 
-function pushNotification(notif) {
-  store.notifications.unshift({
+function addUserNotification(targetHandle, notif) {
+  if (!targetHandle) return;
+  if (!Array.isArray(store.userNotifications[targetHandle])) {
+    store.userNotifications[targetHandle] = [];
+  }
+  store.userNotifications[targetHandle].unshift({
     id: `notif_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
     createdAt: Date.now(),
+    read: false,
     ...notif
   });
-  if (store.notifications.length > 200) {
-    store.notifications = store.notifications.slice(0, 200);
+  if (store.userNotifications[targetHandle].length > 150) {
+    store.userNotifications[targetHandle] = store.userNotifications[targetHandle].slice(0, 150);
   }
+}
+
+function broadcastCharacterPostNotification(charInfo, snippet) {
+  const handles = new Set([
+    ...Object.keys(store.dmRooms || {}),
+    ...Object.values(store.accounts || {}).map((a) => a.handle).filter(Boolean)
+  ]);
+  handles.forEach((h) => {
+    addUserNotification(h, {
+      kind: 'char_post',
+      actorName: charInfo.name,
+      actorHandle: charInfo.handle,
+      snippet
+    });
+  });
+}
+
+function emitPersonalizedUpdates() {
+  io.sockets.sockets.forEach((s) => {
+    const h = s.data && s.data.userHandle;
+    if (!h) return;
+    const accKey = s.data.accountKey;
+    const acc = accKey && store.accounts[accKey] ? store.accounts[accKey] : null;
+
+    s.emit('sync_personalized', {
+      posts: store.posts,
+      notifications: store.userNotifications[h] || [],
+      dmRooms: store.dmRooms,
+      account: acc,
+      suggestions: s.data.isAdmin ? store.suggestions : []
+    });
+  });
 }
 
 function randomInt(min, max) {
@@ -158,51 +184,82 @@ function checkAndApplyThreeDayBoost() {
 
   if (changed) {
     saveStore();
-    io.emit('sync_store', getPublicPayload());
+    emitPersonalizedUpdates();
   }
-}
-
-function getPublicPayload() {
-  return {
-    posts: store.posts,
-    notifications: store.notifications,
-    dmThreads: store.dmThreads
-  };
 }
 
 setInterval(checkAndApplyThreeDayBoost, 60 * 1000);
 checkAndApplyThreeDayBoost();
 
+function cleanNickname(raw) {
+  return String(raw || '').trim().slice(0, 20);
+}
+
 function cleanHandle(rawId) {
   const cleaned = String(rawId || '')
     .trim()
     .replace(/^@+/, '')
-    .replace(/[^a-zA-Z0-9_가-힣]/g, '')
+    .replace(/[^a-zA-Z0-9_가-힣.-]/g, '')
     .slice(0, 20);
-  return cleaned || 'guest_' + Math.floor(100 + Math.random() * 900);
+  return cleaned ? `@${cleaned}` : '';
 }
 
 io.on('connection', (socket) => {
   socket.data.isAdmin = false;
-  socket.data.userName = '익명 유저';
-  socket.data.userHandle = '@guest';
+  socket.data.userName = '';
+  socket.data.userHandle = '';
+  socket.data.accountKey = '';
 
   io.emit('online_count', io.engine.clientsCount);
 
-  socket.on('login', ({ userId, password } = {}) => {
-    const handle = cleanHandle(userId);
+  // 닉네임 / 아이디 필수 입력 로그인 + 이전 기록 이어하기
+  socket.on('login', ({ nickname, userId, password } = {}) => {
+    const cleanNick = cleanNickname(nickname);
+    const cleanId = cleanHandle(userId);
+
+    if (!cleanNick || !cleanId) {
+      socket.emit('login_error', '닉네임과 아이디를 모두 입력해 주세요!');
+      return;
+    }
+
     const isAdmin = String(password || '').trim() === ADMIN_SECRET_CODE;
+    const accountKey = `${cleanNick}::${cleanId}`;
 
-    socket.data.isAdmin = isAdmin;
-    socket.data.userName = handle;
-    socket.data.userHandle = `@${handle}`;
-
-    if (!isAdmin && !store.dmThreads[socket.data.userHandle]) {
-      store.dmThreads[socket.data.userHandle] = {
-        userName: socket.data.userName,
-        userHandle: socket.data.userHandle,
-        messages: []
+    if (!store.accounts[accountKey]) {
+      store.accounts[accountKey] = {
+        nickname: cleanNick,
+        handle: cleanId,
+        isAdmin,
+        likedPosts: [],
+        rtPosts: [],
+        likedReplies: [],
+        rtReplies: [],
+        likedQuotes: [],
+        rtQuotes: []
       };
+    } else if (isAdmin) {
+      store.accounts[accountKey].isAdmin = true;
+    }
+
+    const acc = store.accounts[accountKey];
+    socket.data.isAdmin = Boolean(acc.isAdmin || isAdmin);
+    socket.data.userName = acc.nickname;
+    socket.data.userHandle = acc.handle;
+    socket.data.accountKey = accountKey;
+
+    if (!store.dmRooms[acc.handle]) {
+      store.dmRooms[acc.handle] = {
+        userName: acc.nickname,
+        userHandle: acc.handle,
+        bakugo: [],
+        deku: []
+      };
+    } else {
+      store.dmRooms[acc.handle].userName = acc.nickname;
+    }
+
+    if (!Array.isArray(store.userNotifications[acc.handle])) {
+      store.userNotifications[acc.handle] = [];
     }
 
     store.posts.forEach((p) => {
@@ -212,17 +269,35 @@ io.on('connection', (socket) => {
     saveStore();
 
     socket.emit('login_success', {
-      isAdmin,
+      isAdmin: socket.data.isAdmin,
       userName: socket.data.userName,
       userHandle: socket.data.userHandle,
+      account: acc,
       posts: store.posts,
-      notifications: store.notifications,
-      dmThreads: store.dmThreads,
-      suggestions: isAdmin ? store.suggestions : []
+      notifications: store.userNotifications[acc.handle],
+      dmRooms: store.dmRooms,
+      suggestions: socket.data.isAdmin ? store.suggestions : []
     });
   });
 
-  // 관리자 캐릭터 게시물 작성
+  // 알림 확인 시 읽음 처리 (숫자 뱃지 사라짐)
+  socket.on('mark_notifications_read', () => {
+    const h = socket.data.userHandle;
+    if (!h || !Array.isArray(store.userNotifications[h])) return;
+    store.userNotifications[h].forEach((n) => {
+      n.read = true;
+    });
+    saveStore();
+    socket.emit('sync_personalized', {
+      posts: store.posts,
+      notifications: store.userNotifications[h],
+      dmRooms: store.dmRooms,
+      account: socket.data.accountKey ? store.accounts[socket.data.accountKey] : null,
+      suggestions: socket.data.isAdmin ? store.suggestions : []
+    });
+  });
+
+  // 관리자 캐릭터 게시물 작성 -> 바쿠고/미도리야 글 알림 발송
   socket.on('create_post', ({ charKey, content, image } = {}) => {
     if (!socket.data.isAdmin) return;
     const charInfo = CHARACTERS[charKey];
@@ -250,11 +325,40 @@ io.on('connection', (socket) => {
     };
 
     store.posts.unshift(newPost);
+    broadcastCharacterPostNotification(charInfo, trimmed || '이미지 게시물');
     saveStore();
-    io.emit('sync_store', getPublicPayload());
+    emitPersonalizedUpdates();
   });
 
-  // 테스트용 3일 경과
+  // 관리자 악성글 삭제
+  socket.on('delete_post', (postId) => {
+    if (!socket.data.isAdmin) return;
+    store.posts = store.posts.filter((p) => p.id !== postId);
+    saveStore();
+    emitPersonalizedUpdates();
+  });
+
+  // 관리자 악성 멘션 삭제
+  socket.on('delete_reply', ({ postId, replyId } = {}) => {
+    if (!socket.data.isAdmin) return;
+    const post = store.posts.find((p) => p.id === postId);
+    if (!post) return;
+    post.replies = (post.replies || []).filter((r) => r.id !== replyId);
+    saveStore();
+    emitPersonalizedUpdates();
+  });
+
+  // 관리자 악성 인용 삭제
+  socket.on('delete_quote', ({ postId, quoteId } = {}) => {
+    if (!socket.data.isAdmin) return;
+    const post = store.posts.find((p) => p.id === postId);
+    if (!post) return;
+    post.quotes = (post.quotes || []).filter((q) => q.id !== quoteId);
+    saveStore();
+    emitPersonalizedUpdates();
+  });
+
+  // 3일 경과 테스트
   socket.on('simulate_three_days', (postId) => {
     if (!socket.data.isAdmin) return;
     const post = store.posts.find((p) => p.id === postId);
@@ -269,17 +373,16 @@ io.on('connection', (socket) => {
     const post = store.posts.find((p) => p.id === postId);
     if (!post) return;
     post.likes = Math.max(0, (post.likes || 0) + (active ? 1 : -1));
-    if (active) {
-      pushNotification({
-        kind: 'like_post',
-        actorName: socket.data.userName,
-        actorHandle: socket.data.userHandle,
-        targetAuthorHandle: post.character.handle,
-        snippet: post.content || '이미지 게시물'
-      });
+
+    const acc = socket.data.accountKey && store.accounts[socket.data.accountKey];
+    if (acc) {
+      acc.likedPosts = Array.isArray(acc.likedPosts) ? acc.likedPosts : [];
+      if (active && !acc.likedPosts.includes(postId)) acc.likedPosts.push(postId);
+      if (!active) acc.likedPosts = acc.likedPosts.filter((id) => id !== postId);
     }
+
     saveStore();
-    io.emit('sync_store', getPublicPayload());
+    emitPersonalizedUpdates();
   });
 
   // 원본 게시물 알티
@@ -287,17 +390,16 @@ io.on('connection', (socket) => {
     const post = store.posts.find((p) => p.id === postId);
     if (!post) return;
     post.retweets = Math.max(0, (post.retweets || 0) + (active ? 1 : -1));
-    if (active) {
-      pushNotification({
-        kind: 'retweet_post',
-        actorName: socket.data.userName,
-        actorHandle: socket.data.userHandle,
-        targetAuthorHandle: post.character.handle,
-        snippet: post.content || '이미지 게시물'
-      });
+
+    const acc = socket.data.accountKey && store.accounts[socket.data.accountKey];
+    if (acc) {
+      acc.rtPosts = Array.isArray(acc.rtPosts) ? acc.rtPosts : [];
+      if (active && !acc.rtPosts.includes(postId)) acc.rtPosts.push(postId);
+      if (!active) acc.rtPosts = acc.rtPosts.filter((id) => id !== postId);
     }
+
     saveStore();
-    io.emit('sync_store', getPublicPayload());
+    emitPersonalizedUpdates();
   });
 
   // 멘션 달기
@@ -307,7 +409,7 @@ io.on('connection', (socket) => {
     const trimmed = String(content || '').trim().slice(0, 240);
     if (!trimmed) return;
 
-    let authorName = socket.data.userName || '익명 유저';
+    let authorName = socket.data.userName || '익명';
     let authorHandle = socket.data.userHandle || '@guest';
     let isAdminChar = false;
 
@@ -328,19 +430,11 @@ io.on('connection', (socket) => {
       retweets: 0
     });
 
-    pushNotification({
-      kind: 'reply',
-      actorName: authorName,
-      actorHandle: authorHandle,
-      targetAuthorHandle: post.character.handle,
-      snippet: trimmed
-    });
-
     saveStore();
-    io.emit('sync_store', getPublicPayload());
+    emitPersonalizedUpdates();
   });
 
-  // 멘션 좋아요 / 알티 반응
+  // 멘션 좋아요/알티 -> 멘션 작성자에게만 알림
   socket.on('react_reply', ({ postId, replyId, type, active } = {}) => {
     const post = store.posts.find((p) => p.id === postId);
     if (!post) return;
@@ -348,24 +442,28 @@ io.on('connection', (socket) => {
     if (!rep) return;
 
     const delta = active ? 1 : -1;
-    if (type === 'like') {
-      rep.likes = Math.max(0, (rep.likes || 0) + delta);
-    } else if (type === 'retweet') {
-      rep.retweets = Math.max(0, (rep.retweets || 0) + delta);
+    if (type === 'like') rep.likes = Math.max(0, (rep.likes || 0) + delta);
+    if (type === 'retweet') rep.retweets = Math.max(0, (rep.retweets || 0) + delta);
+
+    const acc = socket.data.accountKey && store.accounts[socket.data.accountKey];
+    if (acc) {
+      const listKey = type === 'like' ? 'likedReplies' : 'rtReplies';
+      acc[listKey] = Array.isArray(acc[listKey]) ? acc[listKey] : [];
+      if (active && !acc[listKey].includes(replyId)) acc[listKey].push(replyId);
+      if (!active) acc[listKey] = acc[listKey].filter((id) => id !== replyId);
     }
 
-    if (active) {
-      pushNotification({
+    if (active && rep.authorHandle && rep.authorHandle !== socket.data.userHandle) {
+      addUserNotification(rep.authorHandle, {
         kind: type === 'like' ? 'like_reply' : 'retweet_reply',
         actorName: socket.data.userName,
         actorHandle: socket.data.userHandle,
-        targetAuthorHandle: rep.authorHandle,
         snippet: rep.content
       });
     }
 
     saveStore();
-    io.emit('sync_store', getPublicPayload());
+    emitPersonalizedUpdates();
   });
 
   // 인용 달기
@@ -375,7 +473,7 @@ io.on('connection', (socket) => {
     const trimmed = String(content || '').trim().slice(0, 240);
     if (!trimmed) return;
 
-    let authorName = socket.data.userName || '익명 유저';
+    let authorName = socket.data.userName || '익명';
     let authorHandle = socket.data.userHandle || '@guest';
     let isAdminChar = false;
 
@@ -396,19 +494,11 @@ io.on('connection', (socket) => {
       retweets: 0
     });
 
-    pushNotification({
-      kind: 'quote',
-      actorName: authorName,
-      actorHandle: authorHandle,
-      targetAuthorHandle: post.character.handle,
-      snippet: trimmed
-    });
-
     saveStore();
-    io.emit('sync_store', getPublicPayload());
+    emitPersonalizedUpdates();
   });
 
-  // 인용 좋아요 / 알티 반응
+  // 인용 좋아요/알티 -> 인용 작성자에게만 알림
   socket.on('react_quote', ({ postId, quoteId, type, active } = {}) => {
     const post = store.posts.find((p) => p.id === postId);
     if (!post) return;
@@ -416,71 +506,74 @@ io.on('connection', (socket) => {
     if (!q) return;
 
     const delta = active ? 1 : -1;
-    if (type === 'like') {
-      q.likes = Math.max(0, (q.likes || 0) + delta);
-    } else if (type === 'retweet') {
-      q.retweets = Math.max(0, (q.retweets || 0) + delta);
+    if (type === 'like') q.likes = Math.max(0, (q.likes || 0) + delta);
+    if (type === 'retweet') q.retweets = Math.max(0, (q.retweets || 0) + delta);
+
+    const acc = socket.data.accountKey && store.accounts[socket.data.accountKey];
+    if (acc) {
+      const listKey = type === 'like' ? 'likedQuotes' : 'rtQuotes';
+      acc[listKey] = Array.isArray(acc[listKey]) ? acc[listKey] : [];
+      if (active && !acc[listKey].includes(quoteId)) acc[listKey].push(quoteId);
+      if (!active) acc[listKey] = acc[listKey].filter((id) => id !== quoteId);
     }
 
-    if (active) {
-      pushNotification({
+    if (active && q.authorHandle && q.authorHandle !== socket.data.userHandle) {
+      addUserNotification(q.authorHandle, {
         kind: type === 'like' ? 'like_quote' : 'retweet_quote',
         actorName: socket.data.userName,
         actorHandle: socket.data.userHandle,
-        targetAuthorHandle: q.authorHandle,
         snippet: q.content
       });
     }
 
     saveStore();
-    io.emit('sync_store', getPublicPayload());
+    emitPersonalizedUpdates();
   });
 
-  // DM 메시지 전송 (방문자 -> 바쿠고/미도리야, 또는 관리자 -> 방문자 캐릭터 답장)
+  // DM 전송 (바쿠고 방 / 미도리야 방 각각 분리 저장)
   socket.on('send_dm', ({ targetHandle, charKey, text } = {}) => {
     const trimmed = String(text || '').trim().slice(0, 400);
     if (!trimmed) return;
+    const validChar = charKey === 'deku' ? 'deku' : 'bakugo';
+    const charInfo = CHARACTERS[validChar];
 
-    const charInfo = CHARACTERS[charKey] || CHARACTERS.bakugo;
+    const roomKey = socket.data.isAdmin ? targetHandle : socket.data.userHandle;
+    if (!roomKey) return;
+
+    if (!store.dmRooms[roomKey]) {
+      store.dmRooms[roomKey] = {
+        userName: socket.data.userName,
+        userHandle: roomKey,
+        bakugo: [],
+        deku: []
+      };
+    }
 
     if (socket.data.isAdmin) {
-      const threadKey = targetHandle;
-      if (!threadKey || !store.dmThreads[threadKey]) return;
-      store.dmThreads[threadKey].messages.push({
+      store.dmRooms[roomKey][validChar].push({
         id: `dm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         senderType: 'admin_char',
         senderName: charInfo.name,
         senderHandle: charInfo.handle,
-        charKey: charInfo.key,
         text: trimmed,
         createdAt: Date.now()
       });
     } else {
-      const threadKey = socket.data.userHandle;
-      if (!store.dmThreads[threadKey]) {
-        store.dmThreads[threadKey] = {
-          userName: socket.data.userName,
-          userHandle: threadKey,
-          messages: []
-        };
-      }
-      store.dmThreads[threadKey].messages.push({
+      store.dmRooms[roomKey][validChar].push({
         id: `dm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         senderType: 'user',
         senderName: socket.data.userName,
-        senderHandle: threadKey,
-        targetCharKey: charInfo.key,
-        targetCharName: charInfo.name,
+        senderHandle: socket.data.userHandle,
         text: trimmed,
         createdAt: Date.now()
       });
     }
 
     saveStore();
-    io.emit('sync_dm', store.dmThreads);
+    emitPersonalizedUpdates();
   });
 
-  // 익명 건의사항 등록 (관리자만 열람 가능)
+  // 익명 건의사항 (관리자만 열람)
   socket.on('send_suggestion', (text) => {
     const trimmed = String(text || '').trim().slice(0, 500);
     if (!trimmed) return;
