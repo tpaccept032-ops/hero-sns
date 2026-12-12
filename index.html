@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HERO TIMELINE</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-sub: #f7f9f9;
+      --border: #eff3f4;
+      --text-main: #0f1419;
+      --text-sub: #536471;
+      --blue: #1d9bf0;
+      --green: #00ba7c;
+      --pink: #f91880;
+      --bakugo-grad: linear-gradient(135deg, #ff7b00 0%, #ffb703 100%);
+      --deku-grad: linear-gradient(135deg, #1b9963 0%, #52b788 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    }
+
+    body {
+      background: #f5f8fa;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 600px;
+      background: var(--bg);
+      min-height: 100dvh;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 로그인 화면 */
+    .login-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 32px 24px;
+      max-width: 400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .x-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #0f1419;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .login-title {
+      font-size: 23px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.4px;
+    }
+
+    .login-sub {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cfd9de;
+      border-radius: 10px;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field-input:focus {
+      border-color: var(--blue);
+    }
+
+    .login-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px;
+      border: none;
+      border-radius: 999px;
+      background: #0f1419;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .login-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* 상단 헤더 */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .admin-pill {
+      font-size: 11px;
+      font-weight: 800;
+      background: #0f1419;
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .online-chip {
+      background: var(--bg-sub);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .logout-btn {
+      border: 1px solid #cfd9de;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* 관리자 전용 글쓰기 박스 */
+    .composer {
+      padding: 14px 16px;
+      border-bottom: 8px solid var(--bg-sub);
+      background: #ffffff;
+    }
+
+    .char-selector {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .char-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #e1e8ed;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .char-btn.active.bakugo {
+      border-color: #ff7b00;
+      background: #fff8f0;
+    }
+
+    .char-btn.active.deku {
+      border-color: #1b9963;
+      background: #f1fbf6;
+    }
+
+    .char-btn-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .char-btn-id {
+      font-size: 11px;
+      color: var(--text-sub);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .composer textarea {
+      width: 100%;
+      border: none;
+      resize: none;
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 76px;
+      outline: none;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .composer-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .char-count {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .tweet-submit-btn {
+      padding: 8px 18px;
+      border: none;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 타임라인 피드 */
+    .feed {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-card {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .avatar.bakugo {
+      background: var(--bakugo-grad);
+    }
+
+    .avatar.deku {
+      background: var(--deku-grad);
+    }
+
+    .avatar.guest {
+      background: #94a3b8;
+    }
+
+    .post-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      margin-bottom: 4px;
+    }
+
+    .post-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .post-handle, .post-time {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      word-break: break-all;
+    }
+
+    .boost-tag {
+      font-size: 10.5px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .sim-btn {
+      margin-left: auto;
+      font-size: 11px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .post-text {
+      font-size: 15px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 10px;
+    }
+
+    /* 액션 바 (멘션 / 리트윗 / 좋아요 / 인용) */
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      max-width: 420px;
+      margin-top: 4px;
+    }
+
+    .act-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px 8px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .act-btn.reply:hover { color: var(--blue); background: rgba(29, 155, 240, 0.1); }
+    .act-btn.retweet:hover, .act-btn.retweet.active { color: var(--green); background: rgba(0, 186, 124, 0.1); }
+    .act-btn.like:hover, .act-btn.like.active { color: var(--pink); background: rgba(249, 24, 128, 0.1); }
+    .act-btn.quote:hover { color: #7c3aed; background: rgba(124, 58, 237, 0.1); }
+
+    /* 멘션/인용 입력창 */
+    .sub-composer {
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--bg-sub);
+      border-radius: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sub-composer.open {
+      display: flex;
+    }
+
+    .sub-composer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .as-select {
+      font-size: 11.5px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .sub-input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .sub-input-row input {
+      flex: 1;
+      padding: 8px 11px;
+      border: 1px solid #cfd9de;
+      border-radius: 999px;
+      font-size: 13px;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .sub-send-btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 999px;
+      background: #0f1419;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 인용 카드 목록 */
+    .quotes-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quote-item {
+      border: 1px solid #e1e8ed;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+
+    .quoted-preview {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-sub);
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    /* 멘션(답글) 목록 */
+    .replies-list {
+      margin-top: 10px;
+      border-left: 2px solid #e1e8ed;
+      padding-left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reply-item {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .reply-meta {
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .reply-meta strong {
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .reply-meta span {
+      color: var(--text-sub);
+      margin-left: 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- 1. 입장 전 가상 아이디 / 비밀번호(특별 코드) 화면 -->
+    <div class="login-wrap" id="loginScreen">
+      <div class="x-logo">𝕏</div>
+      <h1 class="login-title">히어로 타임라인 입장</h1>
+      <p class="login-sub">
+        방문자는 원하는 가상 아이디만 적고 바로 입장할 수 있어요.<br />
+        관리자 전용 특별 코드를 입력하면 캐릭터 계정으로 게시물을 올릴 수 있습니다.
+      </p>
+
+      <div class="field-group">
+        <label class="field-label" for="loginIdInput">가상 아이디</label>
+        <input class="field-input" id="loginIdInput" type="text" placeholder="예: hero_fan01" maxlength="20" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="loginPwInput">비밀번호 (특별 코드 / 일반 방문자는 비워두세요)</label>
+        <input class="field-input" id="loginPwInput" type="password" placeholder="관리자 특별 코드 입력" />
+      </div>
+
+      <button class="login-btn" id="enterBtn" type="button">타임라인 들어가기</button>
+    </div>
+
+    <!-- 2. 메인 타임라인 화면 -->
+    <div class="hidden" id="mainScreen">
+      <div class="top-bar">
+        <div class="top-title-wrap">
+          <span class="top-title">홈</span>
+          <span class="admin-pill hidden" id="adminBadge">관리자 모드</span>
+        </div>
+        <div class="top-right">
+          <span id="myUserLabel">@guest</span>
+          <span class="online-chip" id="onlineChip">접속 1명</span>
+          <button class="logout-btn" id="logoutBtn" type="button">나가기</button>
+        </div>
+      </div>
+
+      <!-- 관리자 전용: 바쿠고 / 미도리야 글쓰기 -->
+      <div class="composer hidden" id="adminComposer">
+        <div class="char-selector">
+          <button type="button" class="char-btn active bakugo" id="selectBakugoBtn">
+            <span class="char-btn-name">大.爆.殺.神 ダイナマイト</span>
+            <span class="char-btn-id">@GreatExplosionMurderGodDynamite</span>
+          </button>
+          <button type="button" class="char-btn deku" id="selectDekuBtn">
+            <span class="char-btn-name">デク</span>
+            <span class="char-btn-id">@DEKU</span>
+          </button>
+        </div>
+        <textarea id="postTextarea" placeholder="무슨 일이 일어나고 있나요?" maxlength="280"></textarea>
+        <div class="composer-footer">
+          <span class="char-count" id="charCount">0 / 280</span>
+          <button type="button" class="tweet-submit-btn" id="publishPostBtn">게시하기</button>
+        </div>
+      </div>
+
+      <div class="feed" id="feedContainer"></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+
+    let isAdmin = false;
+    let selectedCharKey = 'bakugo';
+    let currentPosts = [];
+
+    const likedPosts = new Set();
+    const retweetedPosts = new Set();
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatTime(ts) {
+      const diff = Math.max(0, Date.now() - ts);
+      const min = Math.floor(diff / 60000);
+      if (min < 1) return '방금 전';
+      if (min < 60) return `${min}분 전`;
+      const hour = Math.floor(min / 60);
+      if (hour < 24) return `${hour}시간 전`;
+      const day = Math.floor(hour / 24);
+      return `${day}일 전`;
+    }
+
+    function formatNumber(num) {
+      const n = Number(num) || 0;
+      if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + '만';
+      return n.toLocaleString('ko-KR');
+    }
+
+    // 입장하기
+    function submitLogin() {
+      const userId = $('loginIdInput').value.trim();
+      const password = $('loginPwInput').value;
+      socket.emit('login', { userId, password });
+    }
+
+    $('enterBtn').addEventListener('click', submitLogin);
+    $('loginPwInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitLogin();
+    });
+    $('loginIdInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitLogin();
+    });
+
+    $('logoutBtn').addEventListener('click', () => {
+      isAdmin = false;
+      $('mainScreen').classList.add('hidden');
+      $('loginScreen').classList.remove('hidden');
+      $('loginPwInput').value = '';
+    });
+
+    socket.on('online_count', (count) => {
+      $('onlineChip').textContent = `접속 ${count}명`;
+    });
+
+    socket.on('login_success', (data) => {
+      isAdmin = Boolean(data.isAdmin);
+      $('myUserLabel').textContent = data.userHandle || '@guest';
+
+      if (isAdmin) {
+        $('adminBadge').classList.remove('hidden');
+        $('adminComposer').classList.remove('hidden');
+      } else {
+        $('adminBadge').classList.add('hidden');
+        $('adminComposer').classList.add('hidden');
+      }
+
+      $('loginScreen').classList.add('hidden');
+      $('mainScreen').classList.remove('hidden');
+
+      currentPosts = Array.isArray(data.posts) ? data.posts : [];
+      renderFeed();
+    });
+
+    // 캐릭터 선택 전환
+    $('selectBakugoBtn').addEventListener('click', () => {
+      selectedCharKey = 'bakugo';
+      $('selectBakugoBtn').classList.add('active');
+      $('selectDekuBtn').classList.remove('active');
+    });
+
+    $('selectDekuBtn').addEventListener('click', () => {
+      selectedCharKey = 'deku';
+      $('selectDekuBtn').classList.add('active');
+      $('selectBakugoBtn').classList.remove('active');
+    });
+
+    $('postTextarea').addEventListener('input', () => {
+      $('charCount').textContent = `${$('postTextarea').value.length} / 280`;
+    });
+
+    $('publishPostBtn').addEventListener('click', () => {
+      if (!isAdmin) return;
+      const content = $('postTextarea').value.trim();
+      if (!content) return;
+      socket.emit('create_post', {
+        charKey: selectedCharKey,
+        content
+      });
+      $('postTextarea').value = '';
+      $('charCount').textContent = '0 / 280';
+    });
+
+    socket.on('sync_posts', (posts) => {
+      currentPosts = Array.isArray(posts) ? posts : [];
+      renderFeed();
+    });
+
+    socket.on('update_counts', ({ postId, likes, retweets } = {}) => {
+      const target = currentPosts.find((p) => p.id === postId);
+      if (target) {
+        target.likes = likes;
+        target.retweets = retweets;
+      }
+      const likeSpan = document.querySelector(`[data-like-count="${postId}"]`);
+      const rtSpan = document.querySelector(`[data-rt-count="${postId}"]`);
+      if (likeSpan) likeSpan.textContent = formatNumber(likes);
+      if (rtSpan) rtSpan.textContent = formatNumber(retweets);
+    });
+
+    function buildAsSelectHtml() {
+      if (!isAdmin) return '';
+      return `
+        <select class="as-select">
+          <option value="">내 가상 아이디로 작성</option>
+          <option value="bakugo">大.爆.殺.神 ダイナマイト 로 작성</option>
+          <option value="deku">デク 로 작성</option>
+        </select>
+      `;
+    }
+
+    function renderFeed() {
+      const container = $('feedContainer');
+      container.innerHTML = '';
+
+      currentPosts.forEach((post) => {
+        const charKey = post.character && post.character.key === 'deku' ? 'deku' : 'bakugo';
+        const avatarText = charKey === 'bakugo' ? '爆' : '緑';
+        const isLiked = likedPosts.has(post.id);
+        const isRetweeted = retweetedPosts.has(post.id);
+
+        const card = document.createElement('article');
+        card.className = 'post-card';
+
+        const repliesHtml = (post.replies || []).map((rep) => `
+          <div class="reply-item">
+            <div class="reply-meta">
+              <strong>${escapeHtml(rep.authorName)}</strong>
+              ${rep.isAdminChar ? '<span class="verified-badge">✓</span>' : ''}
+              <span>${escapeHtml(rep.authorHandle)} · ${formatTime(rep.createdAt)}</span>
+            </div>
+            <div>${escapeHtml(rep.content)}</div>
+          </div>
+        `).join('');
+
+        const quotesHtml = (post.quotes || []).map((q) => `
+          <div class="quote-item">
+            <div class="reply-meta">
+              <strong>${escapeHtml(q.authorName)}</strong>
+              ${q.isAdminChar ? '<span class="verified-badge">✓</span>' : ''}
+              <span>${escapeHtml(q.authorHandle)} · ${formatTime(q.createdAt)}</span>
+            </div>
+            <div style="font-size:13.5px; margin-top:3px;">${escapeHtml(q.content)}</div>
+            <div class="quoted-preview">
+              <strong>${escapeHtml(post.character.name)}</strong> (${escapeHtml(post.character.handle)})<br/>
+              ${escapeHtml(post.content)}
+            </div>
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="avatar ${charKey}">${avatarText}</div>
+          <div class="post-body">
+            <div class="post-header">
+              <span class="post-name">${escapeHtml(post.character.name)}</span>
+              <span class="verified-badge">✓</span>
+              <span class="post-handle">${escapeHtml(post.character.handle)}</span>
+              <span class="post-time">· ${formatTime(post.createdAt)}</span>
+              ${post.boostApplied ? '<span class="boost-tag">화제 트윗</span>' : ''}
+              ${isAdmin && !post.boostApplied ? `<button type="button" class="sim-btn" data-sim-id="${post.id}">테스트: 3일 경과</button>` : ''}
+            </div>
+
+            <div class="post-text">${escapeHtml(post.content)}</div>
+
+            <div class="action-bar">
+              <button type="button" class="act-btn reply" data-open-box="reply_${post.id}">
+                💬 <span>${(post.replies || []).length}</span>
+              </button>
+              <button type="button" class="act-btn retweet ${isRetweeted ? 'active' : ''}" data-rt-btn="${post.id}">
+                🔁 <span data-rt-count="${post.id}">${formatNumber(post.retweets)}</span>
+              </button>
+              <button type="button" class="act-btn like ${isLiked ? 'active' : ''}" data-like-btn="${post.id}">
+                ♥ <span data-like-count="${post.id}">${formatNumber(post.likes)}</span>
+              </button>
+              <button type="button" class="act-btn quote" data-open-box="quote_${post.id}">
+                ✍️ 인용 <span>${(post.quotes || []).length}</span>
+              </button>
+            </div>
+
+            <!-- 멘션 입력창 -->
+            <div class="sub-composer" id="reply_${post.id}">
+              <div class="sub-composer-top">
+                <span>${escapeHtml(post.character.handle)} 님에게 멘션 보내기</span>
+                ${buildAsSelectHtml()}
+              </div>
+              <div class="sub-input-row">
+                <input type="text" placeholder="답글을 게시하세요..." maxlength="240" />
+                <button type="button" class="sub-send-btn" data-send-reply="${post.id}">멘션</button>
+              </div>
+            </div>
+
+            <!-- 인용 입력창 -->
+            <div class="sub-composer" id="quote_${post.id}">
+              <div class="sub-composer-top">
+                <span>게시물 인용하기</span>
+                ${buildAsSelectHtml()}
+              </div>
+              <div class="sub-input-row">
+                <input type="text" placeholder="인용 코멘트를 입력하세요..." maxlength="240" />
+                <button type="button" class="sub-send-btn" data-send-quote="${post.id}">인용</button>
+              </div>
+            </div>
+
+            ${quotesHtml ? `<div class="quotes-list">${quotesHtml}</div>` : ''}
+            ${repliesHtml ? `<div class="replies-list">${repliesHtml}</div>` : ''}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      // 이벤트 바인딩
+      container.querySelectorAll('[data-open-box]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const box = document.getElementById(btn.getAttribute('data-open-box'));
+          if (box) box.classList.toggle('open');
+        });
+      });
+
+      container.querySelectorAll('[data-like-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const postId = btn.getAttribute('data-like-btn');
+          const willActive = !likedPosts.has(postId);
+          if (willActive) likedPosts.add(postId);
+          else likedPosts.delete(postId);
+          btn.classList.toggle('active', willActive);
+          socket.emit('toggle_like', { postId, active: willActive });
+        });
+      });
+
+      container.querySelectorAll('[data-rt-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const postId = btn.getAttribute('data-rt-btn');
+          const willActive = !retweetedPosts.has(postId);
+          if (willActive) retweetedPosts.add(postId);
+          else retweetedPosts.delete(postId);
+          btn.classList.toggle('active', willActive);
+          socket.emit('toggle_retweet', { postId, active: willActive });
+        });
+      });
+
+      container.querySelectorAll('[data-send-reply]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const postId = btn.getAttribute('data-send-reply');
+          const box = document.getElementById(`reply_${postId}`);
+          const input = box.querySelector('input');
+          const select = box.querySelector('select');
+          const content = input.value.trim();
+          if (!content) return;
+          socket.emit('add_reply', {
+            postId,
+            content,
+            asCharKey: select ? select.value : ''
+          });
+          input.value = '';
+        });
+      });
+
+      container.querySelectorAll('[data-send-quote]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const postId = btn.getAttribute('data-send-quote');
+          const box = document.getElementById(`quote_${postId}`);
+          const input = box.querySelector('input');
+          const select = box.querySelector('select');
+          const content = input.value.trim();
+          if (!content) return;
+          socket.emit('add_quote', {
+            postId,
+            content,
+            asCharKey: select ? select.value : ''
+          });
+          input.value = '';
+        });
+      });
+
+      container.querySelectorAll('[data-sim-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const postId = btn.getAttribute('data-sim-id');
+          socket.emit('simulate_three_days', postId);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
