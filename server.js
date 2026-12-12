@@ -470,4 +470,41 @@ io.on('connection', (socket) => {
         senderName: socket.data.userName,
         senderHandle: threadKey,
         targetCharKey: charInfo.key,
-        targetCharName: charInfo
+        targetCharName: charInfo.name,
+        text: trimmed,
+        createdAt: Date.now()
+      });
+    }
+
+    saveStore();
+    io.emit('sync_dm', store.dmThreads);
+  });
+
+  // 익명 건의사항 등록 (관리자만 열람 가능)
+  socket.on('send_suggestion', (text) => {
+    const trimmed = String(text || '').trim().slice(0, 500);
+    if (!trimmed) return;
+
+    store.suggestions.unshift({
+      id: `sug_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      content: trimmed,
+      createdAt: Date.now()
+    });
+    saveStore();
+
+    io.sockets.sockets.forEach((s) => {
+      if (s.data && s.data.isAdmin) {
+        s.emit('sync_suggestions', store.suggestions);
+      }
+    });
+  });
+
+  socket.on('disconnect', () => {
+    io.emit('online_count', io.engine.clientsCount);
+  });
+});
+
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+  console.log(`Hero SNS server running on port ${PORT}`);
+});
