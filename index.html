@@ -667,7 +667,7 @@
       cursor: pointer;
     }
 
-    .act-num-btn:hover {
+    .act-num-btn.admin-bump:hover {
       background: var(--bg-hover);
       color: var(--text-main);
       font-weight: 700;
@@ -1680,6 +1680,14 @@
       }
     }
 
+    function toggleRtPopover(popId) {
+      document.querySelectorAll('.rt-popover.open').forEach((p) => {
+        if (p.id !== popId) p.classList.remove('open');
+      });
+      const pop = document.getElementById(popId);
+      if (pop) pop.classList.toggle('open');
+    }
+
     function renderHomeFeed() {
       const snap = snapshotDrafts();
       const listEl = $('homeFeedList');
@@ -1844,6 +1852,8 @@
           `;
         }).join('');
 
+        const bumpClass = isAdmin ? 'admin-bump' : '';
+
         const block = document.createElement('div');
         block.className = 'feed-block';
         block.innerHTML = `
@@ -1880,7 +1890,7 @@
                   <button type="button" class="act-btn rt ${isRt ? 'active' : ''}" data-rt-pop="rt_pop_${post.id}" title="재게시 / 인용">
                     ${ICON_RT}
                   </button>
-                  <button type="button" class="act-num-btn" data-bump-rt="${post.id}" title="누르면 숫자 증가">
+                  <button type="button" class="act-num-btn ${bumpClass}" data-bump-rt="${post.id}" title="${isAdmin ? '누르면 숫자 증가' : '재게시 / 인용'}">
                     ${fmtNum(post.retweets + (post.quotes || []).length)}
                   </button>
                 </div>
@@ -1898,12 +1908,12 @@
                   <button type="button" class="act-btn like ${isLiked ? 'active' : ''}" data-post-like="${post.id}" title="마음에 들어요">
                     ${isLiked ? ICON_HEART_FILLED : ICON_HEART_OUTLINE}
                   </button>
-                  <button type="button" class="act-num-btn" data-bump-like="${post.id}" title="누르면 숫자 증가">
+                  <button type="button" class="act-num-btn ${bumpClass}" data-bump-like="${post.id}" title="${isAdmin ? '누르면 숫자 증가' : ''}">
                     ${fmtNum(post.likes)}
                   </button>
                 </div>
 
-                <button type="button" class="act-btn" data-bump-view="${post.id}" title="누르면 조회수 증가">
+                <button type="button" class="act-btn ${bumpClass}" data-bump-view="${post.id}" title="${isAdmin ? '누르면 조회수 증가' : ''}">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
                   <span>${fmtNum(post.views)}</span>
                 </button>
@@ -1960,12 +1970,7 @@
       listEl.querySelectorAll('[data-rt-pop]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const popId = btn.getAttribute('data-rt-pop');
-          document.querySelectorAll('.rt-popover.open').forEach((p) => {
-            if (p.id !== popId) p.classList.remove('open');
-          });
-          const pop = document.getElementById(popId);
-          if (pop) pop.classList.toggle('open');
+          toggleRtPopover(btn.getAttribute('data-rt-pop'));
         });
       });
 
@@ -1996,19 +2001,27 @@
       });
 
       listEl.querySelectorAll('[data-bump-rt]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          socket.emit('bump_stat', { postId: btn.getAttribute('data-bump-rt'), stat: 'retweets' });
+        btn.addEventListener('click', (e) => {
+          const postId = btn.getAttribute('data-bump-rt');
+          if (isAdmin) {
+            socket.emit('bump_stat', { postId, stat: 'retweets' });
+          } else {
+            e.stopPropagation();
+            toggleRtPopover(`rt_pop_${postId}`);
+          }
         });
       });
 
       listEl.querySelectorAll('[data-bump-like]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (!isAdmin) return;
           socket.emit('bump_stat', { postId: btn.getAttribute('data-bump-like'), stat: 'likes' });
         });
       });
 
       listEl.querySelectorAll('[data-bump-view]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (!isAdmin) return;
           socket.emit('bump_stat', { postId: btn.getAttribute('data-bump-view'), stat: 'views' });
         });
       });
@@ -2027,6 +2040,7 @@
           if (!content) return;
           socket.emit('add_reply', { postId, content, asCharKey: sel ? sel.value : '' });
           input.value = '';
+          box.classList.remove('open');
         });
       });
 
@@ -2040,6 +2054,7 @@
           if (!content) return;
           socket.emit('add_quote', { postId, content, asCharKey: sel ? sel.value : '' });
           input.value = '';
+          box.classList.remove('open');
         });
       });
 
@@ -2053,6 +2068,7 @@
           if (!content) return;
           socket.emit('admin_reply_to_mention', { postId, replyId, content, asCharKey: sel ? sel.value : 'bakugo' });
           input.value = '';
+          box.classList.remove('open');
         });
       });
 
@@ -2066,6 +2082,7 @@
           if (!content) return;
           socket.emit('admin_quote_mention', { postId, replyId, content, asCharKey: sel ? sel.value : 'bakugo' });
           input.value = '';
+          box.classList.remove('open');
         });
       });
 
@@ -2079,6 +2096,7 @@
           if (!content) return;
           socket.emit('admin_reply_to_quote', { postId, quoteId, content, asCharKey: sel ? sel.value : 'bakugo' });
           input.value = '';
+          box.classList.remove('open');
         });
       });
 

@@ -390,6 +390,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('bump_stat', ({ postId, stat } = {}) => {
+    if (!socket.data.isAdmin) return;
     const post = store.posts.find((p) => p.id === postId);
     if (!post) return;
     if (stat === 'likes') post.likes = (post.likes || 0) + randomInt(1, 3);
