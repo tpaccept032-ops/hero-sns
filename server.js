@@ -12,9 +12,7 @@ const io = new Server(server, {
 
 app.use(express.static(__dirname));
 
-// ★ 햄만의 관리자 특별 코드
 const ADMIN_SECRET_CODE = 'katsudeku1234';
-
 const DATA_FILE = process.env.DATA_FILE_PATH || path.join(__dirname, 'posts_data.json');
 
 const DEFAULT_CHARACTERS = {
@@ -478,4 +476,284 @@ io.on('connection', (socket) => {
     const validKey = asCharKey === 'deku' ? 'deku' : 'bakugo';
     const charInfo = store.characters[validKey];
 
-    rep.subReplies = Array.isArray(rep.subReplies) ? rep
+    rep.subReplies = Array.isArray(rep.subReplies) ? rep.subReplies : [];
+    rep.subReplies.push({
+      id: `subrep_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      charKey: validKey,
+      authorName: charInfo.name,
+      authorHandle: charInfo.handle,
+      content: trimmed,
+      createdAt: Date.now()
+    });
+
+    if (rep.authorHandle && rep.authorHandle !== socket.data.userHandle) {
+      addUserNotification(rep.authorHandle, {
+        kind: 'admin_reply_mention',
+        actorName: charInfo.name,
+        actorHandle: charInfo.handle,
+        snippet: trimmed
+      });
+    }
+
+    saveStore();
+    emitPersonalizedUpdates();
+  });
+
+  socket.on('admin_reply_to_quote', ({ postId, quoteId, content, asCharKey } = {}) => {
+    if (!socket.data.isAdmin) return;
+    const post = store.posts.find((p) => p.id === postId);
+    if (!post) return;
+    const q = (post.quotes || []).find((item) => item.id === quoteId);
+    if (!q) return;
+
+    const trimmed = String(content || '').trim().slice(0, 240);
+    if (!trimmed) return;
+
+    const validKey = asCharKey === 'deku' ? 'deku' : 'bakugo';
+    const charInfo = store.characters[validKey];
+
+    q.subReplies = Array.isArray(q.subReplies) ? q.subReplies : [];
+    q.subReplies.push({
+      id: `subquo_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      charKey: validKey,
+      authorName: charInfo.name,
+      authorHandle: charInfo.handle,
+      content: trimmed,
+      createdAt: Date.now()
+    });
+
+    if (q.authorHandle && q.authorHandle !== socket.data.userHandle) {
+      addUserNotification(q.authorHandle, {
+        kind: 'admin_reply_quote',
+        actorName: charInfo.name,
+        actorHandle: charInfo.handle,
+        snippet: trimmed
+      });
+    }
+
+    saveStore();
+    emitPersonalizedUpdates();
+  });
+
+  socket.on('admin_quote_mention', ({ postId, replyId, content, asCharKey } = {}) => {
+    if (!socket.data.isAdmin) return;
+    const post = store.posts.find((p) => p.id === postId);
+    if (!post) return;
+    const rep = (post.replies || []).find((r) => r.id === replyId);
+    if (!rep) return;
+
+    const trimmed = String(content || '').trim().slice(0, 240);
+    if (!trimmed) return;
+
+    const validKey = asCharKey === 'deku' ? 'deku' : 'bakugo';
+    const charInfo = store.characters[validKey];
+
+    post.quotes.unshift({
+      id: `quo_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      authorName: charInfo.name,
+      authorHandle: charInfo.handle,
+      isAdminChar: true,
+      content: trimmed,
+      quotedTarget: {
+        authorName: rep.authorName,
+        authorHandle: rep.authorHandle,
+        isAdminChar: Boolean(rep.isAdminChar),
+        content: rep.content,
+        createdAt: rep.createdAt
+      },
+      createdAt: Date.now(),
+      likes: 0,
+      retweets: 0,
+      subReplies: []
+    });
+
+    if (rep.authorHandle && rep.authorHandle !== socket.data.userHandle) {
+      addUserNotification(rep.authorHandle, {
+        kind: 'admin_quote_mention',
+        actorName: charInfo.name,
+        actorHandle: charInfo.handle,
+        snippet: trimmed
+      });
+    }
+
+    saveStore();
+    emitPersonalizedUpdates();
+  });
+
+  socket.on('react_reply', ({ postId, replyId, type, active } = {}) => {
+    const post = store.posts.find((p) => p.id === postId);
+    if (!post) return;
+    const rep = (post.replies || []).find((r) => r.id === replyId);
+    if (!rep) return;
+
+    const delta = active ? 1 : -1;
+    if (type === 'like') rep.likes = Math.max(0, (rep.likes || 0) + delta);
+    if (type === 'retweet') rep.retweets = Math.max(0, (rep.retweets || 0) + delta);
+
+    const acc = socket.data.accountKey && store.accounts[socket.data.accountKey];
+    if (acc) {
+      const listKey = type === 'like' ? 'likedReplies' : 'rtReplies';
+      acc[listKey] = Array.isArray(acc[listKey]) ? acc[listKey] : [];
+      if (active && !acc[listKey].includes(replyId)) acc[listKey].push(replyId);
+      if (!active) acc[listKey] = acc[listKey].filter((id) => id !== replyId);
+    }
+
+    if (active && rep.authorHandle && rep.authorHandle !== socket.data.userHandle) {
+      addUserNotification(rep.authorHandle, {
+        kind: type === 'like' ? 'like_reply' : 'retweet_reply',
+        actorName: socket.data.userName,
+        actorHandle: socket.data.userHandle,
+        snippet: rep.content
+      });
+    }
+
+    saveStore();
+    emitPersonalizedUpdates();
+  });
+
+  socket.on('add_quote', ({ postId, content, asCharKey } = {}) => {
+    const post = store.posts.find((p) => p.id === postId);
+    if (!post) return;
+    const trimmed = String(content || '').trim().slice(0, 240);
+    if (!trimmed) return;
+
+    let authorName = socket.data.userName || '익명';
+    let authorHandle = socket.data.userHandle || '@guest';
+    let isAdminChar = false;
+
+    if (socket.data.isAdmin && asCharKey && store.characters[asCharKey]) {
+      authorName = store.characters[asCharKey].name;
+      authorHandle = store.characters[asCharKey].handle;
+      isAdminChar = true;
+    }
+
+    post.quotes.unshift({
+      id: `quo_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      authorName,
+      authorHandle,
+      isAdminChar,
+      content: trimmed,
+      createdAt: Date.now(),
+      likes: 0,
+      retweets: 0,
+      subReplies: []
+    });
+
+    saveStore();
+    emitPersonalizedUpdates();
+  });
+
+  socket.on('react_quote', ({ postId, quoteId, type, active } = {}) => {
+    const post = store.posts.find((p) => p.id === postId);
+    if (!post) return;
+    const q = (post.quotes || []).find((item) => item.id === quoteId);
+    if (!q) return;
+
+    const delta = active ? 1 : -1;
+    if (type === 'like') q.likes = Math.max(0, (q.likes || 0) + delta);
+    if (type === 'retweet') q.retweets = Math.max(0, (q.retweets || 0) + delta);
+
+    const acc = socket.data.accountKey && store.accounts[socket.data.accountKey];
+    if (acc) {
+      const listKey = type === 'like' ? 'likedQuotes' : 'rtQuotes';
+      acc[listKey] = Array.isArray(acc[listKey]) ? acc[listKey] : [];
+      if (active && !acc[listKey].includes(quoteId)) acc[listKey].push(quoteId);
+      if (!active) acc[listKey] = acc[listKey].filter((id) => id !== quoteId);
+    }
+
+    if (active && q.authorHandle && q.authorHandle !== socket.data.userHandle) {
+      addUserNotification(q.authorHandle, {
+        kind: type === 'like' ? 'like_quote' : 'retweet_quote',
+        actorName: socket.data.userName,
+        actorHandle: socket.data.userHandle,
+        snippet: q.content
+      });
+    }
+
+    saveStore();
+    emitPersonalizedUpdates();
+  });
+
+  socket.on('send_dm', ({ targetHandle, charKey, text } = {}) => {
+    const trimmed = String(text || '').trim().slice(0, 400);
+    if (!trimmed) return;
+    const validChar = charKey === 'deku' ? 'deku' : 'bakugo';
+    const charInfo = store.characters[validChar];
+
+    const roomKey = socket.data.isAdmin ? targetHandle : socket.data.userHandle;
+    if (!roomKey) return;
+
+    if (!store.dmRooms[roomKey]) {
+      store.dmRooms[roomKey] = {
+        userName: socket.data.userName,
+        userHandle: roomKey,
+        bakugo: [],
+        deku: []
+      };
+    }
+
+    store.dmRooms[roomKey][validChar].push({
+      id: `dm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      senderType: socket.data.isAdmin ? 'admin_char' : 'user',
+      senderName: socket.data.isAdmin ? charInfo.name : socket.data.userName,
+      senderHandle: socket.data.isAdmin ? charInfo.handle : socket.data.userHandle,
+      text: trimmed,
+      createdAt: Date.now()
+    });
+
+    saveStore();
+    emitPersonalizedUpdates();
+  });
+
+  socket.on('send_suggestion', (text) => {
+    const trimmed = String(text || '').trim().slice(0, 500);
+    if (!trimmed) return;
+
+    store.suggestions.unshift({
+      id: `sug_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      content: trimmed,
+      createdAt: Date.now()
+    });
+    saveStore();
+
+    io.sockets.sockets.forEach((s) => {
+      if (s.data && s.data.isAdmin) {
+        s.emit('sync_suggestions', store.suggestions);
+      }
+    });
+  });
+
+  socket.on('send_profile_recommendation', ({ text, images } = {}) => {
+    const trimmed = String(text || '').trim().slice(0, 100);
+    const safeImages = Array.isArray(images)
+      ? images
+          .filter((img) => typeof img === 'string' && img.startsWith('data:image/') && img.length < 6000000)
+          .slice(0, 2)
+      : [];
+
+    if (!trimmed && safeImages.length === 0) return;
+
+    store.profileRecommendations.unshift({
+      id: `pfprec_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      content: trimmed,
+      images: safeImages,
+      createdAt: Date.now()
+    });
+    saveStore();
+
+    io.sockets.sockets.forEach((s) => {
+      if (s.data && s.data.isAdmin) {
+        s.emit('sync_profile_recommendations', store.profileRecommendations);
+      }
+    });
+  });
+
+  socket.on('disconnect', () => {
+    io.emit('online_count', io.engine.clientsCount);
+  });
+});
+
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+  console.log(`Hero SNS server running on port ${PORT}`);
+});
