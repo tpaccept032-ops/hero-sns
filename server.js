@@ -16,30 +16,36 @@ app.use(express.static(__dirname));
 const ADMIN_SECRET_CODE = 'katsudeku1234';
 
 const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
-const DATA_FILE = path.join(__dirname, 'posts_data.json');
+const DATA_FILE = process.env.DATA_FILE_PATH || path.join(__dirname, 'posts_data.json');
 
-const CHARACTERS = {
+const DEFAULT_CHARACTERS = {
   bakugo: {
     key: 'bakugo',
     name: '大.爆.殺.神 ダイナマイト',
     handle: '@GreatExplosionMurderGodDynamite',
-    verified: true
+    verified: true,
+    avatar: ''
   },
   deku: {
     key: 'deku',
     name: 'デク',
     handle: '@DEKU',
-    verified: true
+    verified: true,
+    avatar: ''
   }
 };
 
 function createInitialStore() {
   const now = Date.now();
   return {
+    characters: {
+      bakugo: { ...DEFAULT_CHARACTERS.bakugo },
+      deku: { ...DEFAULT_CHARACTERS.deku }
+    },
     posts: [
       {
         id: 'post_init_1',
-        character: CHARACTERS.bakugo,
+        character: { ...DEFAULT_CHARACTERS.bakugo },
         content: '순찰 구역 이상 무. 쓸데없이 얼쩡거리지 말고 일찍 들어가라.',
         image: '',
         createdAt: now - 1000 * 60 * 35,
@@ -63,7 +69,7 @@ function createInitialStore() {
       },
       {
         id: 'post_init_2',
-        character: CHARACTERS.deku,
+        character: { ...DEFAULT_CHARACTERS.deku },
         content: '오늘 날씨 정말 좋네요! 다들 안전하고 행복한 하루 보내세요 ✨',
         image: '',
         createdAt: now - 1000 * 60 * 7,
@@ -75,13 +81,9 @@ function createInitialStore() {
         quotes: []
       }
     ],
-    // userNotifications[handle] = [{ id, kind, actorName, actorHandle, snippet, createdAt, read }]
     userNotifications: {},
-    // dmRooms[userHandle] = { userName, userHandle, bakugo: [...msgs], deku: [...msgs] }
     dmRooms: {},
-    // suggestions = [{ id, content, createdAt }]
     suggestions: [],
-    // accounts["nickname::@handle"] = { nickname, handle, isAdmin, likedPosts, rtPosts, likedReplies, rtReplies, likedQuotes, rtQuotes }
     accounts: {}
   };
 }
@@ -93,8 +95,30 @@ function loadStore() {
       const raw = fs.readFileSync(DATA_FILE, 'utf8');
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.posts)) {
+        const chars = {
+          bakugo: {
+            ...DEFAULT_CHARACTERS.bakugo,
+            ...(parsed.characters && parsed.characters.bakugo ? parsed.characters.bakugo : {})
+          },
+          deku: {
+            ...DEFAULT_CHARACTERS.deku,
+            ...(parsed.characters && parsed.characters.deku ? parsed.characters.deku : {})
+          }
+        };
+        const syncedPosts = parsed.posts.map((p) => {
+          const cKey = p.character && p.character.key === 'deku' ? 'deku' : 'bakugo';
+          return {
+            ...p,
+            character: {
+              ...chars[cKey],
+              ...(p.character || {}),
+              avatar: chars[cKey].avatar || (p.character && p.character.avatar) || ''
+            }
+          };
+        });
         return {
-          posts: parsed.posts,
+          characters: chars,
+          posts: syncedPosts,
           userNotifications: parsed.userNotifications && typeof parsed.userNotifications === 'object' ? parsed.userNotifications : {},
           dmRooms: parsed.dmRooms && typeof parsed.dmRooms === 'object' ? parsed.dmRooms : {},
           suggestions: Array.isArray(parsed.suggestions) ? parsed.suggestions : [],
@@ -110,6 +134,8 @@ let store = loadStore();
 
 function saveStore() {
   try {
+    const dir = path.dirname(DATA_FILE);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(DATA_FILE, JSON.stringify(store, null, 2), 'utf8');
   } catch (e) {}
 }
@@ -153,6 +179,7 @@ function emitPersonalizedUpdates() {
     const acc = accKey && store.accounts[accKey] ? store.accounts[accKey] : null;
 
     s.emit('sync_personalized', {
+      characters: store.characters,
       posts: store.posts,
       notifications: store.userNotifications[h] || [],
       dmRooms: store.dmRooms,
@@ -212,24 +239,28 @@ io.on('connection', (socket) => {
 
   io.emit('online_count', io.engine.clientsCount);
 
-  // 닉네임 / 아이디 필수 입력 로그인 + 이전 기록 이어하기
+  // 관리자 코드 단독 입장 또는 일반 닉네임/아이디 필수 입장
   socket.on('login', ({ nickname, userId, password } = {}) => {
-    const cleanNick = cleanNickname(nickname);
-    const cleanId = cleanHandle(userId);
+    const pw = String(password || '').trim();
+    const isAdminCodeValid = pw === ADMIN_SECRET_CODE;
 
-    if (!cleanNick || !cleanId) {
-      socket.emit('login_error', '닉네임과 아이디를 모두 입력해 주세요!');
+    let cleanNick = cleanNickname(nickname);
+    let cleanId = cleanHandle(userId);
+
+    if (isAdminCodeValid) {
+      cleanNick = cleanNick || '관리자';
+      cleanId = cleanId || '@admin';
+    } else if (!cleanNick || !cleanId) {
+      socket.emit('login_error', '관리자 코드가 아니거나 비어 있습니다. 닉네임과 아이디를 모두 입력해 주세요!');
       return;
     }
 
-    const isAdmin = String(password || '').trim() === ADMIN_SECRET_CODE;
     const accountKey = `${cleanNick}::${cleanId}`;
-
     if (!store.accounts[accountKey]) {
       store.accounts[accountKey] = {
         nickname: cleanNick,
         handle: cleanId,
-        isAdmin,
+        isAdmin: isAdminCodeValid,
         likedPosts: [],
         rtPosts: [],
         likedReplies: [],
@@ -237,12 +268,12 @@ io.on('connection', (socket) => {
         likedQuotes: [],
         rtQuotes: []
       };
-    } else if (isAdmin) {
+    } else if (isAdminCodeValid) {
       store.accounts[accountKey].isAdmin = true;
     }
 
     const acc = store.accounts[accountKey];
-    socket.data.isAdmin = Boolean(acc.isAdmin || isAdmin);
+    socket.data.isAdmin = Boolean(acc.isAdmin || isAdminCodeValid);
     socket.data.userName = acc.nickname;
     socket.data.userHandle = acc.handle;
     socket.data.accountKey = accountKey;
@@ -272,6 +303,7 @@ io.on('connection', (socket) => {
       isAdmin: socket.data.isAdmin,
       userName: socket.data.userName,
       userHandle: socket.data.userHandle,
+      characters: store.characters,
       account: acc,
       posts: store.posts,
       notifications: store.userNotifications[acc.handle],
@@ -280,7 +312,25 @@ io.on('connection', (socket) => {
     });
   });
 
-  // 알림 확인 시 읽음 처리 (숫자 뱃지 사라짐)
+  // 관리자 캐릭터 프로필 사진 변경 & 영구 저장
+  socket.on('update_character_avatar', ({ charKey, avatar } = {}) => {
+    if (!socket.data.isAdmin) return;
+    if (charKey !== 'bakugo' && charKey !== 'deku') return;
+    const safeAvatar = typeof avatar === 'string' && avatar.startsWith('data:image/') && avatar.length < 4500000
+      ? avatar
+      : '';
+
+    store.characters[charKey].avatar = safeAvatar;
+    store.posts.forEach((p) => {
+      if (p.character && p.character.key === charKey) {
+        p.character.avatar = safeAvatar;
+      }
+    });
+
+    saveStore();
+    emitPersonalizedUpdates();
+  });
+
   socket.on('mark_notifications_read', () => {
     const h = socket.data.userHandle;
     if (!h || !Array.isArray(store.userNotifications[h])) return;
@@ -289,6 +339,7 @@ io.on('connection', (socket) => {
     });
     saveStore();
     socket.emit('sync_personalized', {
+      characters: store.characters,
       posts: store.posts,
       notifications: store.userNotifications[h],
       dmRooms: store.dmRooms,
@@ -297,11 +348,10 @@ io.on('connection', (socket) => {
     });
   });
 
-  // 관리자 캐릭터 게시물 작성 -> 바쿠고/미도리야 글 알림 발송
   socket.on('create_post', ({ charKey, content, image } = {}) => {
     if (!socket.data.isAdmin) return;
-    const charInfo = CHARACTERS[charKey];
-    if (!charInfo) return;
+    const validKey = charKey === 'deku' ? 'deku' : 'bakugo';
+    const charInfo = store.characters[validKey];
 
     const trimmed = String(content || '').trim().slice(0, 280);
     const safeImage = typeof image === 'string' && image.startsWith('data:image/') && image.length < 4500000
@@ -312,7 +362,7 @@ io.on('connection', (socket) => {
 
     const newPost = {
       id: `post_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-      character: charInfo,
+      character: { ...charInfo },
       content: trimmed,
       image: safeImage,
       createdAt: Date.now(),
@@ -330,7 +380,6 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  // 관리자 악성글 삭제
   socket.on('delete_post', (postId) => {
     if (!socket.data.isAdmin) return;
     store.posts = store.posts.filter((p) => p.id !== postId);
@@ -338,7 +387,6 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  // 관리자 악성 멘션 삭제
   socket.on('delete_reply', ({ postId, replyId } = {}) => {
     if (!socket.data.isAdmin) return;
     const post = store.posts.find((p) => p.id === postId);
@@ -348,7 +396,6 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  // 관리자 악성 인용 삭제
   socket.on('delete_quote', ({ postId, quoteId } = {}) => {
     if (!socket.data.isAdmin) return;
     const post = store.posts.find((p) => p.id === postId);
@@ -358,7 +405,6 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  // 3일 경과 테스트
   socket.on('simulate_three_days', (postId) => {
     if (!socket.data.isAdmin) return;
     const post = store.posts.find((p) => p.id === postId);
@@ -368,7 +414,6 @@ io.on('connection', (socket) => {
     checkAndApplyThreeDayBoost();
   });
 
-  // 원본 게시물 좋아요
   socket.on('toggle_like', ({ postId, active } = {}) => {
     const post = store.posts.find((p) => p.id === postId);
     if (!post) return;
@@ -385,7 +430,6 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  // 원본 게시물 알티
   socket.on('toggle_retweet', ({ postId, active } = {}) => {
     const post = store.posts.find((p) => p.id === postId);
     if (!post) return;
@@ -402,7 +446,6 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  // 멘션 달기
   socket.on('add_reply', ({ postId, content, asCharKey } = {}) => {
     const post = store.posts.find((p) => p.id === postId);
     if (!post) return;
@@ -413,9 +456,9 @@ io.on('connection', (socket) => {
     let authorHandle = socket.data.userHandle || '@guest';
     let isAdminChar = false;
 
-    if (socket.data.isAdmin && asCharKey && CHARACTERS[asCharKey]) {
-      authorName = CHARACTERS[asCharKey].name;
-      authorHandle = CHARACTERS[asCharKey].handle;
+    if (socket.data.isAdmin && asCharKey && store.characters[asCharKey]) {
+      authorName = store.characters[asCharKey].name;
+      authorHandle = store.characters[asCharKey].handle;
       isAdminChar = true;
     }
 
@@ -434,7 +477,6 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  // 멘션 좋아요/알티 -> 멘션 작성자에게만 알림
   socket.on('react_reply', ({ postId, replyId, type, active } = {}) => {
     const post = store.posts.find((p) => p.id === postId);
     if (!post) return;
@@ -466,7 +508,6 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  // 인용 달기
   socket.on('add_quote', ({ postId, content, asCharKey } = {}) => {
     const post = store.posts.find((p) => p.id === postId);
     if (!post) return;
@@ -477,9 +518,9 @@ io.on('connection', (socket) => {
     let authorHandle = socket.data.userHandle || '@guest';
     let isAdminChar = false;
 
-    if (socket.data.isAdmin && asCharKey && CHARACTERS[asCharKey]) {
-      authorName = CHARACTERS[asCharKey].name;
-      authorHandle = CHARACTERS[asCharKey].handle;
+    if (socket.data.isAdmin && asCharKey && store.characters[asCharKey]) {
+      authorName = store.characters[asCharKey].name;
+      authorHandle = store.characters[asCharKey].handle;
       isAdminChar = true;
     }
 
@@ -498,7 +539,6 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  // 인용 좋아요/알티 -> 인용 작성자에게만 알림
   socket.on('react_quote', ({ postId, quoteId, type, active } = {}) => {
     const post = store.posts.find((p) => p.id === postId);
     if (!post) return;
@@ -530,12 +570,11 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  // DM 전송 (바쿠고 방 / 미도리야 방 각각 분리 저장)
   socket.on('send_dm', ({ targetHandle, charKey, text } = {}) => {
     const trimmed = String(text || '').trim().slice(0, 400);
     if (!trimmed) return;
     const validChar = charKey === 'deku' ? 'deku' : 'bakugo';
-    const charInfo = CHARACTERS[validChar];
+    const charInfo = store.characters[validChar];
 
     const roomKey = socket.data.isAdmin ? targetHandle : socket.data.userHandle;
     if (!roomKey) return;
@@ -549,31 +588,19 @@ io.on('connection', (socket) => {
       };
     }
 
-    if (socket.data.isAdmin) {
-      store.dmRooms[roomKey][validChar].push({
-        id: `dm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        senderType: 'admin_char',
-        senderName: charInfo.name,
-        senderHandle: charInfo.handle,
-        text: trimmed,
-        createdAt: Date.now()
-      });
-    } else {
-      store.dmRooms[roomKey][validChar].push({
-        id: `dm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        senderType: 'user',
-        senderName: socket.data.userName,
-        senderHandle: socket.data.userHandle,
-        text: trimmed,
-        createdAt: Date.now()
-      });
-    }
+    store.dmRooms[roomKey][validChar].push({
+      id: `dm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      senderType: socket.data.isAdmin ? 'admin_char' : 'user',
+      senderName: socket.data.isAdmin ? charInfo.name : socket.data.userName,
+      senderHandle: socket.data.isAdmin ? charInfo.handle : socket.data.userHandle,
+      text: trimmed,
+      createdAt: Date.now()
+    });
 
     saveStore();
     emitPersonalizedUpdates();
   });
 
-  // 익명 건의사항 (관리자만 열람)
   socket.on('send_suggestion', (text) => {
     const trimmed = String(text || '').trim().slice(0, 500);
     if (!trimmed) return;
