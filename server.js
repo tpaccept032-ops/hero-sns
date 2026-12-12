@@ -7,7 +7,7 @@ const { Server } = require('socket.io');
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
-  maxHttpBufferSize: 5e6
+  maxHttpBufferSize: 10e6
 });
 
 app.use(express.static(__dirname));
@@ -239,7 +239,7 @@ io.on('connection', (socket) => {
 
   io.emit('online_count', io.engine.clientsCount);
 
-  // 관리자 코드 단독 입장 또는 일반 닉네임/아이디 필수 입장
+  // 어드민 코드만 입력해도 바로 입장
   socket.on('login', ({ nickname, userId, password } = {}) => {
     const pw = String(password || '').trim();
     const isAdminCodeValid = pw === ADMIN_SECRET_CODE;
@@ -251,7 +251,7 @@ io.on('connection', (socket) => {
       cleanNick = cleanNick || '관리자';
       cleanId = cleanId || '@admin';
     } else if (!cleanNick || !cleanId) {
-      socket.emit('login_error', '관리자 코드가 아니거나 비어 있습니다. 닉네임과 아이디를 모두 입력해 주세요!');
+      socket.emit('login_error', '관리자 코드가 아니거나 비어 있습니다. 일반 방문자는 닉네임과 아이디를 모두 입력해 주세요!');
       return;
     }
 
@@ -312,11 +312,11 @@ io.on('connection', (socket) => {
     });
   });
 
-  // 관리자 캐릭터 프로필 사진 변경 & 영구 저장
+  // 관리자 바쿠고/미도리야 프로필 사진 변경 및 영구 저장
   socket.on('update_character_avatar', ({ charKey, avatar } = {}) => {
     if (!socket.data.isAdmin) return;
     if (charKey !== 'bakugo' && charKey !== 'deku') return;
-    const safeAvatar = typeof avatar === 'string' && avatar.startsWith('data:image/') && avatar.length < 4500000
+    const safeAvatar = typeof avatar === 'string' && avatar.startsWith('data:image/') && avatar.length < 8000000
       ? avatar
       : '';
 
@@ -354,7 +354,7 @@ io.on('connection', (socket) => {
     const charInfo = store.characters[validKey];
 
     const trimmed = String(content || '').trim().slice(0, 280);
-    const safeImage = typeof image === 'string' && image.startsWith('data:image/') && image.length < 4500000
+    const safeImage = typeof image === 'string' && image.startsWith('data:image/') && image.length < 8000000
       ? image
       : '';
 

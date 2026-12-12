@@ -290,8 +290,10 @@
       font-weight: 900;
       font-size: 14px;
       cursor: pointer;
+      overflow: hidden;
     }
 
+    .composer-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .composer-avatar.bakugo { background: var(--bakugo-grad); }
     .composer-avatar.deku { background: var(--deku-grad); }
 
@@ -387,7 +389,6 @@
 
     .post-submit-btn.ready { background: var(--theme); }
 
-    /* 타임라인 블록 */
     .feed-block {
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
@@ -414,12 +415,13 @@
       color: #ffffff;
       font-weight: 900;
       font-size: 14px;
+      overflow: hidden;
     }
 
+    .tweet-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .tweet-avatar.bakugo { background: var(--bakugo-grad); }
     .tweet-avatar.deku { background: var(--deku-grad); }
 
-    /* 2번째 사진처럼 이어지는 세로 스레드 선 */
     .thread-line {
       width: 2px;
       flex: 1;
@@ -446,12 +448,14 @@
       height: 16px;
       border-radius: 50%;
       background: var(--theme);
-      color: #ffffff;
+      color: #ffffff !important;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 10px;
       font-weight: 900;
+      line-height: 1;
+      flex-shrink: 0;
     }
 
     .author-handle, .tweet-time { font-size: 13px; color: var(--text-sub); word-break: break-all; }
@@ -492,7 +496,6 @@
 
     .tweet-img-card img { width: 100%; max-height: 480px; object-fit: contain; display: block; background: #ffffff; }
 
-    /* 트위터 인용 카드 */
     .quoted-tweet-box {
       margin-bottom: 10px;
       border: 1px solid #cfd9de;
@@ -548,7 +551,6 @@
     .act-btn.like:hover, .act-btn.like.active { color: #f91880; background: rgba(249, 24, 128, 0.08); }
     .act-btn.share:hover { color: var(--blue); background: rgba(29, 155, 240, 0.08); }
 
-    /* 3번째 사진 느낌의 재게시 / 인용하세요 팝업 */
     .rt-popover {
       position: absolute;
       bottom: 36px;
@@ -582,7 +584,6 @@
 
     .rt-pop-item:hover { background: #f7f9f9; }
 
-    /* 멘션 / 인용 입력 서랍 */
     .drawer {
       margin-top: 10px;
       padding: 10px 12px;
@@ -635,24 +636,25 @@
       cursor: pointer;
     }
 
-    /* 멘션 반응 버튼 */
-    .mention-react-bar { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+    /* 인용 / 멘션 하단 반응 바: 게시물과 동일한 SVG 알티 & 하트 로고 */
+    .sub-react-bar { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
 
-    .mini-react-btn {
+    .sub-act-btn {
       border: none;
       background: transparent;
       color: var(--text-sub);
       font-size: 12px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       cursor: pointer;
-      padding: 2px 6px;
+      padding: 3px 6px;
       border-radius: 999px;
     }
 
-    .mini-react-btn.rt:hover, .mini-react-btn.rt.active { color: var(--green); }
-    .mini-react-btn.like:hover, .mini-react-btn.like.active { color: #f91880; }
+    .sub-act-btn svg { width: 17px; height: 17px; }
+    .sub-act-btn.rt:hover, .sub-act-btn.rt.active { color: var(--green); }
+    .sub-act-btn.like:hover, .sub-act-btn.like.active { color: #f91880; }
 
     /* 공유 모달 */
     .modal-backdrop {
@@ -679,11 +681,7 @@
 
     .modal-title { font-size: 16px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
 
-    .share-url-box {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .share-url-box { display: flex; gap: 8px; margin-bottom: 14px; }
 
     .share-url-box input {
       flex: 1;
@@ -735,6 +733,18 @@
     .setting-card { border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
     .setting-title { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
     .setting-sub { font-size: 12.5px; color: var(--text-sub); margin-bottom: 12px; line-height: 1.45; }
+
+    .char-avatar-manager { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+    .char-pfp-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #eff3f4;
+      border-radius: 14px;
+      background: #fafafa;
+    }
+
     .color-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .color-chip { padding: 6px 12px; border-radius: 999px; border: 1px solid #e2e8f0; background: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .color-swatch { width: 12px; height: 12px; border-radius: 50%; }
@@ -754,23 +764,23 @@
       <div class="login-heart">♥</div>
       <h1 class="login-title">히어로 타임라인 입장</h1>
       <p class="login-desc">
-        닉네임과 아이디를 모두 입력해 주세요.<br/>
-        전에 쓰던 닉네임과 아이디로 다시 들어오면 기록이 이어집니다!
+        관리자 코드를 입력하면 바로 입장됩니다.<br/>
+        일반 방문자는 닉네임과 아이디를 모두 입력해 주세요!
       </p>
 
       <div class="field-group">
-        <label class="field-label" for="loginNickInput">닉네임 (필수)</label>
-        <input class="field-input" id="loginNickInput" type="text" placeholder="예: 햄" maxlength="20" required />
+        <label class="field-label" for="loginPwInput">비밀번호 (관리자 코드 입력 시 바로 입장)</label>
+        <input class="field-input" id="loginPwInput" type="password" placeholder="관리자 특별 코드" />
       </div>
 
       <div class="field-group">
-        <label class="field-label" for="loginIdInput">아이디 (필수)</label>
-        <input class="field-input" id="loginIdInput" type="text" placeholder="예: namereq_uired" maxlength="20" required />
+        <label class="field-label" for="loginNickInput">닉네임 (일반 방문자 필수)</label>
+        <input class="field-input" id="loginNickInput" type="text" placeholder="예: 햄" maxlength="20" />
       </div>
 
       <div class="field-group">
-        <label class="field-label" for="loginPwInput">비밀번호 (관리자 특별 코드 / 일반은 비워두기)</label>
-        <input class="field-input" id="loginPwInput" type="password" placeholder="특별 코드 입력" />
+        <label class="field-label" for="loginIdInput">아이디 (일반 방문자 필수)</label>
+        <input class="field-input" id="loginIdInput" type="text" placeholder="예: namereq_uired" maxlength="20" />
       </div>
 
       <button class="login-submit" id="enterBtn" type="button">입장하기</button>
@@ -894,6 +904,30 @@
       <section class="view-panel" id="viewSettings">
         <div class="page-header"><span>설정</span></div>
         <div class="settings-wrap">
+          <div class="setting-card hidden" id="adminCharacterPfpCard">
+            <div class="setting-title">바쿠고 & 미도리야 프로필 사진 설정</div>
+            <div class="setting-sub">사진을 고르면 자동으로 프로필 크기에 맞게 저장되고 재접속해도 유지됩니다.</div>
+            <div class="char-avatar-manager">
+              <div class="char-pfp-item">
+                <div class="tweet-avatar bakugo" id="adminBakugoPfpPreview">爆</div>
+                <div>
+                  <div style="font-size:12.5px;font-weight:800;">大.爆.殺.神 ダイナマイト</div>
+                  <button type="button" class="mini-pill-btn" id="btnPickBakugoPfp" style="margin-top:4px;">사진 변경</button>
+                  <input type="file" id="fileBakugoPfp" accept="image/*" class="hidden" />
+                </div>
+              </div>
+
+              <div class="char-pfp-item">
+                <div class="tweet-avatar deku" id="adminDekuPfpPreview">緑</div>
+                <div>
+                  <div style="font-size:12.5px;font-weight:800;">デク</div>
+                  <button type="button" class="mini-pill-btn" id="btnPickDekuPfp" style="margin-top:4px;">사진 변경</button>
+                  <input type="file" id="fileDekuPfp" accept="image/*" class="hidden" />
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="setting-card">
             <div class="setting-title">UI 포인트 컬러 설정</div>
             <div class="setting-sub">원하는 색상 코드를 누르거나 직접 입력하면 내 화면 색만 바뀝니다.</div>
@@ -927,7 +961,7 @@
     </main>
   </div>
 
-  <!-- 공유 모달 (사이트 주소 + 바쿠고/미도리야 게시물 사진 공유) -->
+  <!-- 공유 모달 -->
   <div class="modal-backdrop" id="shareModal">
     <div class="modal-card">
       <div class="modal-title">
@@ -949,6 +983,11 @@
   <script>
     const socket = io();
 
+    // 모든 버튼(게시물, 인용, 멘션)에서 똑같이 쓰는 SVG 아이콘
+    const ICON_RT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>`;
+    const ICON_HEART_OUTLINE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`;
+    const ICON_HEART_FILLED = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`;
+
     let isAdmin = false;
     let myName = '';
     let myHandle = '';
@@ -958,6 +997,10 @@
     let attachedImg = '';
     let shareTargetPost = null;
 
+    let characters = {
+      bakugo: { key: 'bakugo', name: '大.爆.殺.神 ダイナマイト', handle: '@GreatExplosionMurderGodDynamite', avatar: '' },
+      deku: { key: 'deku', name: 'デク', handle: '@DEKU', avatar: '' }
+    };
     let posts = [];
     let notifications = [];
     let dmRooms = {};
@@ -1002,6 +1045,31 @@
       return v.toLocaleString('ko-KR');
     }
 
+    // 업로드 이미지를 가볍고 안정적인 데이터 URL로 압축
+    function compressImageFile(file, maxSize, quality, cb) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const ratio = Math.min(1, maxSize / Math.max(img.width || 1, img.height || 1));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * ratio));
+          canvas.height = Math.max(1, Math.round(img.height * ratio));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          cb(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderAvatarInner(charKey, fallbackLetter, customAvatar) {
+      const pic = customAvatar || (characters[charKey] && characters[charKey].avatar) || '';
+      if (pic) return `<img src="${pic}" alt="프로필" />`;
+      return escapeHtml(fallbackLetter);
+    }
+
     function applyThemeColor(hex) {
       const clean = String(hex || '').trim();
       if (!/^#[0-9a-fA-F]{6}$/.test(clean)) return;
@@ -1041,7 +1109,10 @@
       }
       if (viewId === 'viewDm') renderDmView();
       if (viewId === 'viewQuotes') renderQuotesArchive();
-      if (viewId === 'viewSettings') renderSuggestions();
+      if (viewId === 'viewSettings') {
+        renderCharacterPfpManager();
+        renderSuggestions();
+      }
     }
 
     $('navHeartHome').addEventListener('click', () => switchView('viewHome', 'navHome'));
@@ -1057,24 +1128,18 @@
     });
 
     function doLogin() {
+      const password = $('loginPwInput').value;
       const nickname = $('loginNickInput').value.trim();
       const userId = $('loginIdInput').value.trim();
-      const password = $('loginPwInput').value;
-
-      if (!nickname || !userId) {
-        alert('닉네임과 아이디를 모두 입력해야 입장할 수 있어요!');
-        return;
-      }
-
       socket.emit('login', { nickname, userId, password });
     }
 
     socket.on('login_error', (msg) => alert(msg));
 
     $('enterBtn').addEventListener('click', doLogin);
+    $('loginPwInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
     $('loginNickInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
     $('loginIdInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
-    $('loginPwInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
 
     $('logoutBtn').addEventListener('click', () => {
       isAdmin = false;
@@ -1105,12 +1170,15 @@
       myName = data.userName;
       myHandle = data.userHandle;
 
+      if (data.characters) characters = data.characters;
+
       $('myNickLabel').textContent = myName;
       $('myHandleLabel').textContent = myHandle;
       $('railAvatar').textContent = myName.slice(0, 1).toUpperCase();
 
       $('adminTag').classList.toggle('hidden', !isAdmin);
       $('adminComposer').classList.toggle('hidden', !isAdmin);
+      $('adminCharacterPfpCard').classList.toggle('hidden', !isAdmin);
       $('adminSuggestionBox').classList.toggle('hidden', !isAdmin);
 
       posts = Array.isArray(data.posts) ? data.posts : [];
@@ -1128,15 +1196,18 @@
       $('loginScreen').classList.add('hidden');
       $('mainScreen').classList.remove('hidden');
 
+      setComposerChar(composerChar);
       renderAll();
     });
 
     socket.on('sync_personalized', (payload) => {
+      if (payload.characters) characters = payload.characters;
       if (payload.posts) posts = payload.posts;
       if (payload.notifications) notifications = payload.notifications;
       if (payload.dmRooms) dmRooms = payload.dmRooms;
       if (payload.account) hydrateAccountSets(payload.account);
       if (payload.suggestions) suggestions = payload.suggestions;
+      setComposerChar(composerChar);
       renderAll();
     });
 
@@ -1150,6 +1221,7 @@
       renderNotifications();
       renderQuotesArchive();
       renderDmView();
+      renderCharacterPfpManager();
       renderSuggestions();
       updateNotifBadge();
     }
@@ -1165,7 +1237,31 @@
       }
     }
 
-    // 홈 탭 전환 (추천 / 팔로잉)
+    // 관리자 바쿠고/미도리야 프로필 사진 등록
+    function bindCharacterAvatarUpload(btnId, fileId, charKey) {
+      $(btnId).addEventListener('click', () => $(fileId).click());
+      $(fileId).addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, 320, 0.85, (dataUrl) => {
+          characters[charKey].avatar = dataUrl;
+          renderCharacterPfpManager();
+          setComposerChar(composerChar);
+          renderHomeFeed();
+          socket.emit('update_character_avatar', { charKey, avatar: dataUrl });
+        });
+        e.target.value = '';
+      });
+    }
+
+    bindCharacterAvatarUpload('btnPickBakugoPfp', 'fileBakugoPfp', 'bakugo');
+    bindCharacterAvatarUpload('btnPickDekuPfp', 'fileDekuPfp', 'deku');
+
+    function renderCharacterPfpManager() {
+      $('adminBakugoPfpPreview').innerHTML = renderAvatarInner('bakugo', '爆');
+      $('adminDekuPfpPreview').innerHTML = renderAvatarInner('deku', '緑');
+    }
+
     $('tabRecommend').addEventListener('click', () => {
       homeTab = 'recommend';
       $('tabRecommend').classList.add('active');
@@ -1181,16 +1277,16 @@
     });
 
     function setComposerChar(k) {
-      composerChar = k;
+      composerChar = k === 'deku' ? 'deku' : 'bakugo';
       const av = $('composerAvatar');
-      if (k === 'bakugo') {
+      if (composerChar === 'bakugo') {
         av.className = 'composer-avatar bakugo';
-        av.textContent = '爆';
+        av.innerHTML = renderAvatarInner('bakugo', '爆');
         $('pickBakugo').classList.add('active');
         $('pickDeku').classList.remove('active');
       } else {
         av.className = 'composer-avatar deku';
-        av.textContent = '緑';
+        av.innerHTML = renderAvatarInner('deku', '緑');
         $('pickDeku').classList.add('active');
         $('pickBakugo').classList.remove('active');
       }
@@ -1211,14 +1307,13 @@
     $('imgFileInput').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        attachedImg = String(reader.result || '');
+      compressImageFile(file, 900, 0.85, (dataUrl) => {
+        attachedImg = dataUrl;
         $('imgPreview').src = attachedImg;
         $('imgPreviewBox').classList.remove('hidden');
         refreshPublishBtn();
-      };
-      reader.readAsDataURL(file);
+      });
+      e.target.value = '';
     });
 
     $('removeImgBtn').addEventListener('click', () => {
@@ -1251,7 +1346,6 @@
       `;
     }
 
-    // 홈 타임라인 렌더링
     function renderHomeFeed() {
       const listEl = $('homeFeedList');
       listEl.innerHTML = '';
@@ -1261,21 +1355,22 @@
         : posts;
 
       ordered.forEach((post) => {
-        const isDeku = post.character && post.character.key === 'deku';
-        const avChar = isDeku ? '緑' : '爆';
+        const postCharKey = post.character && post.character.key === 'deku' ? 'deku' : 'bakugo';
+        const avChar = postCharKey === 'deku' ? '緑' : '爆';
+        const postAvatarUrl = (characters[postCharKey] && characters[postCharKey].avatar) || (post.character && post.character.avatar) || '';
         const isLiked = postLiked.has(post.id);
         const isRt = postRt.has(post.id);
 
-        // 팔로잉 탭에서는 인용이 위에 오고 멘션이 세로선으로 쭉 이어져 보이도록 구성
         const quotesAboveHtml = homeTab === 'following'
           ? (post.quotes || []).map((q) => {
               const qLiked = quoteLiked.has(q.id);
               const qRt = quoteRt.has(q.id);
+              const qCharKey = q.isAdminChar ? (q.authorHandle === '@DEKU' ? 'deku' : 'bakugo') : 'bakugo';
               return `
                 <div class="tweet-row" style="margin-bottom:12px;">
                   <div class="avatar-col">
-                    <div class="tweet-avatar ${q.isAdminChar ? (q.authorHandle === '@DEKU' ? 'deku' : 'bakugo') : 'bakugo'}" style="width:36px;height:36px;font-size:12px;">
-                      ${escapeHtml((q.authorName || 'U').slice(0, 1))}
+                    <div class="tweet-avatar ${qCharKey}" style="width:36px;height:36px;font-size:12px;">
+                      ${q.isAdminChar ? renderAvatarInner(qCharKey, (q.authorName || 'U').slice(0, 1)) : escapeHtml((q.authorName || 'U').slice(0, 1))}
                     </div>
                   </div>
                   <div class="tweet-col">
@@ -1297,12 +1392,12 @@
                       </div>
                       <div class="quoted-body">${escapeHtml(post.content || '이미지 게시물')}</div>
                     </div>
-                    <div class="mention-react-bar">
-                      <button type="button" class="mini-react-btn rt ${qRt ? 'active' : ''}" data-quo-rt="${post.id}::${q.id}">
-                        🔁 <span>${fmtNum(q.retweets)}</span>
+                    <div class="sub-react-bar">
+                      <button type="button" class="sub-act-btn rt ${qRt ? 'active' : ''}" data-quo-rt="${post.id}::${q.id}">
+                        ${ICON_RT}<span>${fmtNum(q.retweets)}</span>
                       </button>
-                      <button type="button" class="mini-react-btn like ${qLiked ? 'active' : ''}" data-quo-like="${post.id}::${q.id}">
-                        ♥ <span>${fmtNum(q.likes)}</span>
+                      <button type="button" class="sub-act-btn like ${qLiked ? 'active' : ''}" data-quo-like="${post.id}::${q.id}">
+                        ${qLiked ? ICON_HEART_FILLED : ICON_HEART_OUTLINE}<span>${fmtNum(q.likes)}</span>
                       </button>
                     </div>
                   </div>
@@ -1318,11 +1413,12 @@
           const rLiked = replyLiked.has(rep.id);
           const rRt = replyRt.has(rep.id);
           const isLast = idx === repliesList.length - 1;
+          const rCharKey = rep.isAdminChar ? (rep.authorHandle === '@DEKU' ? 'deku' : 'bakugo') : 'bakugo';
           return `
             <div class="tweet-row" style="margin-top:8px;">
               <div class="avatar-col">
-                <div class="tweet-avatar ${rep.isAdminChar ? (rep.authorHandle === '@DEKU' ? 'deku' : 'bakugo') : 'bakugo'}" style="width:36px;height:36px;font-size:12px;">
-                  ${escapeHtml((rep.authorName || 'U').slice(0, 1))}
+                <div class="tweet-avatar ${rCharKey}" style="width:36px;height:36px;font-size:12px;">
+                  ${rep.isAdminChar ? renderAvatarInner(rCharKey, (rep.authorName || 'U').slice(0, 1)) : escapeHtml((rep.authorName || 'U').slice(0, 1))}
                 </div>
                 ${!isLast ? '<div class="thread-line"></div>' : ''}
               </div>
@@ -1337,12 +1433,12 @@
                   ${isAdmin ? `<button type="button" class="mini-pill-btn del" data-del-rep="${post.id}::${rep.id}">삭제</button>` : ''}
                 </div>
                 <div class="tweet-text" style="font-size:14px;">${escapeHtml(rep.content)}</div>
-                <div class="mention-react-bar">
-                  <button type="button" class="mini-react-btn rt ${rRt ? 'active' : ''}" data-rep-rt="${post.id}::${rep.id}">
-                    🔁 <span>${fmtNum(rep.retweets)}</span>
+                <div class="sub-react-bar">
+                  <button type="button" class="sub-act-btn rt ${rRt ? 'active' : ''}" data-rep-rt="${post.id}::${rep.id}">
+                    ${ICON_RT}<span>${fmtNum(rep.retweets)}</span>
                   </button>
-                  <button type="button" class="mini-react-btn like ${rLiked ? 'active' : ''}" data-rep-like="${post.id}::${rep.id}">
-                    ♥ <span>${fmtNum(rep.likes)}</span>
+                  <button type="button" class="sub-act-btn like ${rLiked ? 'active' : ''}" data-rep-like="${post.id}::${rep.id}">
+                    ${rLiked ? ICON_HEART_FILLED : ICON_HEART_OUTLINE}<span>${fmtNum(rep.likes)}</span>
                   </button>
                 </div>
               </div>
@@ -1357,7 +1453,7 @@
 
           <div class="tweet-row">
             <div class="avatar-col">
-              <div class="tweet-avatar ${isDeku ? 'deku' : 'bakugo'}">${avChar}</div>
+              <div class="tweet-avatar ${postCharKey}">${renderAvatarInner(postCharKey, avChar, postAvatarUrl)}</div>
               ${hasThreadReplies ? '<div class="thread-line"></div>' : ''}
             </div>
             <div class="tweet-col">
@@ -1378,16 +1474,13 @@
               ${post.image ? `<div class="tweet-img-card"><img src="${post.image}" alt="첨부 이미지" /></div>` : ''}
 
               <div class="tweet-actions">
-                <!-- 멘션 버튼 -->
                 <button type="button" class="act-btn reply" data-open-drawer="rep_drawer_${post.id}" title="멘션">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
                   <span>${fmtNum((post.replies || []).length)}</span>
                 </button>
 
-                <!-- 알티 버튼 (3번째 사진처럼 재게시 / 인용하세요 팝업) -->
                 <button type="button" class="act-btn rt ${isRt ? 'active' : ''}" data-rt-pop="rt_pop_${post.id}" title="재게시 / 인용">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
-                  <span>${fmtNum(post.retweets + (post.quotes || []).length)}</span>
+                  ${ICON_RT}<span>${fmtNum(post.retweets + (post.quotes || []).length)}</span>
                 </button>
 
                 <div class="rt-popover" id="rt_pop_${post.id}">
@@ -1399,19 +1492,15 @@
                   </button>
                 </div>
 
-                <!-- 좋아요 버튼 -->
                 <button type="button" class="act-btn like ${isLiked ? 'active' : ''}" data-post-like="${post.id}" title="마음에 들어요">
-                  <svg viewBox="0 0 24 24" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                  <span>${fmtNum(post.likes)}</span>
+                  ${isLiked ? ICON_HEART_FILLED : ICON_HEART_OUTLINE}<span>${fmtNum(post.likes)}</span>
                 </button>
 
-                <!-- 조회수 -->
                 <button type="button" class="act-btn" title="조회수">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
                   <span>${fmtNum(post.views)}</span>
                 </button>
 
-                <!-- 공유 버튼 -->
                 <button type="button" class="act-btn share" data-share-post="${post.id}" title="공유하기">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
                 </button>
@@ -1468,8 +1557,7 @@
       listEl.querySelectorAll('[data-do-rt]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-do-rt');
-          const next = !postRt.has(id);
-          socket.emit('toggle_retweet', { postId: id, active: next });
+          socket.emit('toggle_retweet', { postId: id, active: !postRt.has(id) });
         });
       });
 
@@ -1579,7 +1667,6 @@
       document.querySelectorAll('.rt-popover.open').forEach((p) => p.classList.remove('open'));
     });
 
-    // 공유 모달 (사이트 주소 + 게시물 사진 생성)
     function openShareModal(postId) {
       const post = posts.find((p) => p.id === postId);
       if (!post) return;
@@ -1642,7 +1729,6 @@
       link.click();
     });
 
-    // 알림
     $('notifTabAll').addEventListener('click', () => {
       notifTab = 'all';
       $('notifTabAll').classList.add('active');
@@ -1691,7 +1777,6 @@
       `).join('');
     }
 
-    // DM 방 (바쿠고 방 / 미도리야 방 각각 따로)
     function renderDmView() {
       const side = $('dmSidebar');
       side.innerHTML = '';
@@ -1699,8 +1784,8 @@
       if (!isAdmin) {
         side.innerHTML = `<div class="dm-label">캐릭터 쪽지방</div>`;
         [
-          { key: 'bakugo', name: '大.爆.殺.神 ダイナマイト', sub: '@GreatExplosionMurderGodDynamite' },
-          { key: 'deku', name: 'デク', sub: '@DEKU' }
+          { key: 'bakugo', name: characters.bakugo.name, sub: characters.bakugo.handle },
+          { key: 'deku', name: characters.deku.name, sub: characters.deku.handle }
         ].forEach((ch) => {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -1711,8 +1796,8 @@
         });
 
         $('dmActiveTitle').textContent = userSelectedChar === 'deku'
-          ? 'デク (@DEKU) 쪽지방'
-          : '大.爆.殺.神 ダイナマイト (@GreatExplosionMurderGodDynamite) 쪽지방';
+          ? `${characters.deku.name} (${characters.deku.handle}) 쪽지방`
+          : `${characters.bakugo.name} (${characters.bakugo.handle}) 쪽지방`;
 
         const myRoom = dmRooms[myHandle] || { bakugo: [], deku: [] };
         renderDmBubbleList(myRoom[userSelectedChar] || [], 'user');
@@ -1755,7 +1840,7 @@
         });
 
         const curRoom = dmRooms[adminSelectedUserHandle];
-        const cLabel = adminSelectedChar === 'deku' ? 'デク' : '大.爆.殺.神 ダイナマイト';
+        const cLabel = adminSelectedChar === 'deku' ? characters.deku.name : characters.bakugo.name;
         $('dmActiveTitle').textContent = `${curRoom.userName} (${curRoom.userHandle}) · ${cLabel} 방`;
         renderDmBubbleList((curRoom && curRoom[adminSelectedChar]) || [], 'admin');
       }
@@ -1793,7 +1878,6 @@
     $('dmSendBtn').addEventListener('click', sendDmMessage);
     $('dmTextInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendDmMessage(); });
 
-    // 인용 모음
     function renderQuotesArchive() {
       const box = $('quotesArchiveList');
       const entries = [];
@@ -1814,6 +1898,7 @@
           <div class="quoted-tweet-box" style="margin-top:0; margin-bottom:10px;">
             <div class="quoted-header">
               <strong>${escapeHtml(post.character.name)}</strong>
+              <span class="theme-verified">✓</span>
               <span>${escapeHtml(post.character.handle)} · ${shortTime(post.createdAt)}</span>
             </div>
             <div class="quoted-body">${escapeHtml(post.content || '이미지 게시물')}</div>
@@ -1831,7 +1916,6 @@
       `).join('');
     }
 
-    // 익명 건의사항
     $('sendSuggestionBtn').addEventListener('click', () => {
       const text = $('suggestionInput').value.trim();
       if (!text) return;
