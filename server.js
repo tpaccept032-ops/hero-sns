@@ -15,7 +15,6 @@ app.use(express.static(__dirname));
 // ★ 햄만의 관리자 특별 코드
 const ADMIN_SECRET_CODE = 'katsudeku1234';
 
-const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
 const DATA_FILE = process.env.DATA_FILE_PATH || path.join(__dirname, 'posts_data.json');
 
 const DEFAULT_CHARACTERS = {
@@ -52,7 +51,6 @@ function createInitialStore() {
         likes: 141,
         retweets: 29,
         views: 962,
-        boostApplied: false,
         replies: [
           {
             id: 'rep_init_1',
@@ -77,7 +75,6 @@ function createInitialStore() {
         likes: 88,
         retweets: 19,
         views: 540,
-        boostApplied: false,
         replies: [],
         quotes: []
       }
@@ -209,31 +206,6 @@ function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function checkAndApplyThreeDayBoost() {
-  const now = Date.now();
-  let changed = false;
-
-  store.posts.forEach((post) => {
-    if (!post.boostApplied && now - post.createdAt >= THREE_DAYS_MS) {
-      const addLikes = randomInt(1400, 4800);
-      const addRts = randomInt(420, 1650);
-      post.likes = (post.likes || 0) + addLikes;
-      post.retweets = (post.retweets || 0) + addRts;
-      post.views = (post.views || 0) + addLikes * randomInt(7, 14);
-      post.boostApplied = true;
-      changed = true;
-    }
-  });
-
-  if (changed) {
-    saveStore();
-    emitPersonalizedUpdates();
-  }
-}
-
-setInterval(checkAndApplyThreeDayBoost, 60 * 1000);
-checkAndApplyThreeDayBoost();
-
 function cleanNickname(raw) {
   return String(raw || '').trim().slice(0, 20);
 }
@@ -311,7 +283,6 @@ io.on('connection', (socket) => {
     store.posts.forEach((p) => {
       p.views = (p.views || 0) + 1;
     });
-    checkAndApplyThreeDayBoost();
     saveStore();
 
     socket.emit('login_success', {
@@ -385,7 +356,6 @@ io.on('connection', (socket) => {
       likes: 0,
       retweets: 0,
       views: 1,
-      boostApplied: false,
       replies: [],
       quotes: []
     };
@@ -421,13 +391,15 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  socket.on('simulate_three_days', (postId) => {
-    if (!socket.data.isAdmin) return;
+  // 숫자 클릭 시 조금씩 증가
+  socket.on('bump_stat', ({ postId, stat } = {}) => {
     const post = store.posts.find((p) => p.id === postId);
     if (!post) return;
-    post.createdAt = Date.now() - THREE_DAYS_MS - 1000;
-    post.boostApplied = false;
-    checkAndApplyThreeDayBoost();
+    if (stat === 'likes') post.likes = (post.likes || 0) + randomInt(1, 3);
+    if (stat === 'retweets') post.retweets = (post.retweets || 0) + randomInt(1, 2);
+    if (stat === 'views') post.views = (post.views || 0) + randomInt(3, 9);
+    saveStore();
+    emitPersonalizedUpdates();
   });
 
   socket.on('toggle_like', ({ postId, active } = {}) => {
@@ -494,7 +466,6 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  // 관리자: 멘션에 답장하기
   socket.on('admin_reply_to_mention', ({ postId, replyId, content, asCharKey } = {}) => {
     if (!socket.data.isAdmin) return;
     const post = store.posts.find((p) => p.id === postId);
@@ -531,7 +502,6 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  // 관리자: 인용에 답장하기
   socket.on('admin_reply_to_quote', ({ postId, quoteId, content, asCharKey } = {}) => {
     if (!socket.data.isAdmin) return;
     const post = store.posts.find((p) => p.id === postId);
@@ -568,7 +538,6 @@ io.on('connection', (socket) => {
     emitPersonalizedUpdates();
   });
 
-  // 관리자: 멘션을 인용하기
   socket.on('admin_quote_mention', ({ postId, replyId, content, asCharKey } = {}) => {
     if (!socket.data.isAdmin) return;
     const post = store.posts.find((p) => p.id === postId);
@@ -757,7 +726,6 @@ io.on('connection', (socket) => {
     });
   });
 
-  // 익명 프로필 추천 등록 (관리자만 열람 가능)
   socket.on('send_profile_recommendation', ({ text, images } = {}) => {
     const trimmed = String(text || '').trim().slice(0, 100);
     const safeImages = Array.isArray(images)

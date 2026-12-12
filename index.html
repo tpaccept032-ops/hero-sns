@@ -11,9 +11,9 @@
       --border: #eff3f4;
       --text-main: #0f1419;
       --text-sub: #536471;
-      --theme: #f48fb1;
-      --theme-soft: #f8bbd0;
-      --theme-bg: #fff5f8;
+      --theme: #89cff0;
+      --theme-soft: #bfe6fa;
+      --theme-bg: #f0f9ff;
       --green: #00ba7c;
       --blue: #1d9bf0;
       --bakugo-grad: linear-gradient(135deg, #3f3f46 0%, #18181b 100%);
@@ -65,7 +65,7 @@
       padding: 4px 11px;
       border-radius: 999px;
       background: var(--theme-bg);
-      color: var(--theme);
+      color: #0284c7;
       font-size: 12px;
       font-weight: 800;
       margin-bottom: 10px;
@@ -104,7 +104,7 @@
       position: absolute;
       left: 0;
       top: 0;
-      color: var(--theme);
+      color: #0284c7;
       font-weight: 900;
     }
 
@@ -129,7 +129,7 @@
       border: none;
       border-radius: 999px;
       background: var(--theme);
-      color: #ffffff;
+      color: #0f1419;
       font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
@@ -179,13 +179,13 @@
       border: none;
       border-radius: 999px;
       background: var(--theme);
-      color: #ffffff;
+      color: #0f1419;
       font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    /* PC 트위터 레이아웃 */
+    /* 레이아웃 */
     .pc-layout {
       max-width: 780px;
       margin: 0 auto;
@@ -194,7 +194,7 @@
     }
 
     .left-rail {
-      width: 72px;
+      width: 68px;
       flex-shrink: 0;
       position: sticky;
       top: 0;
@@ -211,8 +211,8 @@
     .rail-top { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
 
     .rail-btn {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: none;
       background: transparent;
@@ -226,20 +226,20 @@
     }
 
     .rail-btn:hover { background: var(--bg-hover); }
-    .rail-btn.active-nav { background: var(--theme-bg); color: var(--theme); }
-    .rail-btn svg { width: 23px; height: 23px; }
+    .rail-btn.active-nav { background: var(--theme-bg); color: #0284c7; }
+    .rail-btn svg { width: 22px; height: 22px; }
     .heart-brand-btn { font-size: 24px; color: var(--theme); line-height: 1; }
 
     .rail-badge {
       position: absolute;
-      top: 5px;
-      right: 5px;
+      top: 4px;
+      right: 4px;
       min-width: 17px;
       height: 17px;
       padding: 0 4px;
       border-radius: 999px;
       background: var(--theme);
-      color: #ffffff;
+      color: #0f1419;
       font-size: 10.5px;
       font-weight: 800;
       display: inline-flex;
@@ -248,13 +248,13 @@
     }
 
     .rail-fab {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       margin-top: 8px;
       border-radius: 50%;
       border: none;
       background: var(--theme);
-      color: #ffffff;
+      color: #0f1419;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -475,7 +475,7 @@
       cursor: pointer;
     }
 
-    .tool-btn:hover { background: var(--theme-bg); color: var(--theme); }
+    .tool-btn:hover { background: var(--theme-bg); color: #0284c7; }
     .tool-btn svg { width: 18px; height: 18px; }
 
     .post-submit-btn {
@@ -483,7 +483,7 @@
       border: none;
       border-radius: 999px;
       background: var(--theme-soft);
-      color: #ffffff;
+      color: #0f1419;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
@@ -550,7 +550,7 @@
       height: 16px;
       border-radius: 50%;
       background: var(--theme);
-      color: #ffffff !important;
+      color: #0f1419 !important;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -561,8 +561,6 @@
     }
 
     .author-handle, .tweet-time { font-size: 13px; color: var(--text-sub); word-break: break-all; }
-
-    .head-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .mini-pill-btn {
       font-size: 10.5px;
@@ -634,6 +632,12 @@
       position: relative;
     }
 
+    .act-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
     .act-btn {
       border: none;
       background: transparent;
@@ -641,10 +645,26 @@
       font-size: 12.5px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 6px;
+      gap: 4px;
+      padding: 5px 5px;
       border-radius: 999px;
       cursor: pointer;
+    }
+
+    .act-num-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12.5px;
+      padding: 4px 5px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .act-num-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+      font-weight: 700;
     }
 
     .act-btn svg { width: 17px; height: 17px; }
@@ -727,6 +747,7 @@
 
     .drawer-row input {
       flex: 1;
+      min-width: 0;
       padding: 8px 12px;
       border: 1px solid #cfd9de;
       border-radius: 999px;
@@ -740,13 +761,14 @@
       border: none;
       border-radius: 999px;
       background: var(--theme);
-      color: #ffffff;
+      color: #0f1419;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .sub-react-bar { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+    .sub-react-bar { display: flex; align-items: center; gap: 14px; margin-top: 6px; flex-wrap: wrap; }
 
     .sub-act-btn {
       border: none;
@@ -755,7 +777,7 @@
       font-size: 12px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
       padding: 3px 6px;
       border-radius: 999px;
@@ -766,7 +788,6 @@
     .sub-act-btn.like:hover, .sub-act-btn.like.active { color: #f91880; }
     .sub-act-btn.reply:hover { color: var(--blue); }
 
-    /* 관리자 답장 스레드 표시 */
     .admin-sub-thread {
       margin-top: 8px;
       padding-left: 10px;
@@ -835,13 +856,13 @@
     .notif-tabs { display: flex; border-bottom: 1px solid var(--border); height: 46px; }
     .notif-item { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: flex-start; }
     .notif-item.unread { background: var(--theme-bg); }
-    .notif-heart { color: var(--theme); font-size: 18px; line-height: 1.2; flex-shrink: 0; }
+    .notif-heart { color: #0284c7; font-size: 18px; line-height: 1.2; flex-shrink: 0; }
     .notif-title { font-size: 13.5px; line-height: 1.45; }
     .notif-title strong { font-weight: 800; }
     .notif-snippet { margin-top: 4px; font-size: 12.5px; color: var(--text-sub); word-break: break-word; }
 
     .dm-layout { display: flex; flex: 1; min-height: 520px; }
-    .dm-sidebar { width: 225px; flex-shrink: 0; border-right: 1px solid var(--border); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .dm-sidebar { width: 215px; flex-shrink: 0; border-right: 1px solid var(--border); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .dm-label { font-size: 11.5px; font-weight: 800; color: var(--text-sub); margin-top: 4px; }
     .dm-room-btn { padding: 10px; border-radius: 12px; border: 1px solid #eff3f4; background: #ffffff; cursor: pointer; text-align: left; }
     .dm-room-btn.active { background: var(--theme-bg); border-color: var(--theme); }
@@ -850,13 +871,37 @@
     .dm-chat-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; }
     .dm-chat-top { padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 800; }
     .dm-messages { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-    .dm-bubble { max-width: 75%; padding: 9px 13px; border-radius: 18px; font-size: 13.5px; line-height: 1.45; word-break: break-word; }
+    .dm-bubble { max-width: 78%; padding: 10px 13px; border-radius: 18px; font-size: 13.5px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
     .dm-bubble.mine { align-self: flex-end; background: var(--blue); color: #ffffff; }
     .dm-bubble.other { align-self: flex-start; background: #eff3f4; color: var(--text-main); }
-    .dm-sender { font-size: 11px; font-weight: 700; margin-bottom: 2px; opacity: 0.85; }
+    .dm-sender { font-size: 11.5px; font-weight: 800; margin-bottom: 3px; opacity: 0.85; }
     .dm-input-bar { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center; }
-    .dm-input-bar input { flex: 1; padding: 9px 13px; border: 1px solid #cfd9de; border-radius: 999px; font-size: 13.5px; outline: none; }
-    .dm-send-btn { padding: 9px 15px; border: none; border-radius: 999px; background: var(--theme); color: #ffffff; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .dm-input-bar input { flex: 1; min-width: 0; padding: 9px 13px; border: 1px solid #cfd9de; border-radius: 999px; font-size: 13.5px; outline: none; }
+    .dm-send-btn { padding: 9px 15px; border: none; border-radius: 999px; background: var(--theme); color: #0f1419; font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+
+    /* 모바일 DM 화면 최적화 */
+    @media (max-width: 640px) {
+      .left-rail { width: 52px; }
+      .rail-btn { width: 38px; height: 38px; }
+      .rail-fab { width: 40px; height: 40px; }
+      .rail-avatar { width: 32px; height: 32px; font-size: 12px; }
+
+      .dm-layout { flex-direction: column; min-height: 460px; }
+      .dm-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 10px;
+      }
+      .dm-label { display: none; }
+      .dm-room-btn { padding: 6px 10px; }
+      .dm-room-sub { display: none; }
+      .dm-bubble { max-width: 86%; }
+    }
 
     .settings-wrap { padding: 18px 16px; display: flex; flex-direction: column; gap: 20px; }
     .setting-card { border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
@@ -875,66 +920,20 @@
       background: #fafafa;
     }
 
-    /* 프로필 추천 업로드 UI */
-    .pfp-rec-thumbs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
+    .pfp-rec-thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .pfp-rec-thumb { position: relative; width: 72px; height: 72px; border-radius: 12px; overflow: hidden; border: 1px solid #cfd9de; }
+    .pfp-rec-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pfp-rec-thumb button { position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; border: none; background: rgba(15, 20, 25, 0.75); color: #ffffff; font-size: 11px; font-weight: 800; cursor: pointer; }
 
-    .pfp-rec-thumb {
-      position: relative;
-      width: 72px;
-      height: 72px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #cfd9de;
-    }
-
-    .pfp-rec-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .pfp-rec-thumb button {
-      position: absolute;
-      top: 3px;
-      right: 3px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(15, 20, 25, 0.75);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .admin-rec-images {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .admin-rec-images img {
-      width: 110px;
-      height: 110px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid #cfd9de;
-    }
+    .admin-rec-images { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .admin-rec-images img { width: 110px; height: 110px; object-fit: cover; border-radius: 12px; border: 1px solid #cfd9de; }
 
     .color-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .color-chip { padding: 6px 12px; border-radius: 999px; border: 1px solid #e2e8f0; background: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .color-swatch { width: 12px; height: 12px; border-radius: 50%; }
     .color-custom-row { display: flex; gap: 8px; align-items: center; }
     .color-custom-row input { padding: 8px 12px; border: 1px solid #cfd9de; border-radius: 10px; font-size: 13.5px; width: 150px; }
-    .apply-btn { padding: 8px 14px; border: none; border-radius: 10px; background: var(--theme); color: #ffffff; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .apply-btn { padding: 8px 14px; border: none; border-radius: 10px; background: var(--theme); color: #0f1419; font-size: 13px; font-weight: 800; cursor: pointer; }
     .suggestion-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
     .suggestion-item { padding: 10px 12px; border-radius: 12px; background: #f7f9f9; font-size: 13px; }
     .empty-note { padding: 36px 16px; text-align: center; color: var(--text-sub); font-size: 13.5px; }
@@ -1019,7 +1018,7 @@
         </button>
 
         <button class="rail-fab" id="railComposeBtn" type="button" title="게시하기">
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         </button>
       </div>
 
@@ -1136,19 +1135,18 @@
             <div class="setting-title">UI 포인트 컬러 설정</div>
             <div class="setting-sub">원하는 색상 코드를 누르거나 직접 입력하면 내 화면 색만 바뀝니다.</div>
             <div class="color-presets">
+              <button type="button" class="color-chip" data-color="#89cff0"><span class="color-swatch" style="background:#89cff0;"></span>연한 하늘색</button>
               <button type="button" class="color-chip" data-color="#f48fb1"><span class="color-swatch" style="background:#f48fb1;"></span>핑크</button>
               <button type="button" class="color-chip" data-color="#ff7b00"><span class="color-swatch" style="background:#ff7b00;"></span>바쿠고 오렌지</button>
               <button type="button" class="color-chip" data-color="#2e7d67"><span class="color-swatch" style="background:#2e7d67;"></span>미도리야 그린</button>
-              <button type="button" class="color-chip" data-color="#1d9bf0"><span class="color-swatch" style="background:#1d9bf0;"></span>스카이 블루</button>
               <button type="button" class="color-chip" data-color="#9b5de5"><span class="color-swatch" style="background:#9b5de5;"></span>퍼플</button>
             </div>
             <div class="color-custom-row">
-              <input type="text" id="customHexInput" placeholder="#f48fb1" maxlength="7" />
+              <input type="text" id="customHexInput" placeholder="#89cff0" maxlength="7" />
               <button type="button" class="apply-btn" id="applyHexBtn">적용</button>
             </div>
           </div>
 
-          <!-- 익명 건의사항 -->
           <div class="setting-card">
             <div class="setting-title">익명 건의사항 보내기</div>
             <div class="setting-sub">남긴 건의사항은 관리자만 확인할 수 있어요.</div>
@@ -1162,7 +1160,6 @@
             </div>
           </div>
 
-          <!-- 익명 프로필 추천 (관리자만 확인 가능) -->
           <div class="setting-card">
             <div class="setting-title">익명 프로필 추천 보내기</div>
             <div class="setting-sub">
@@ -1274,7 +1271,7 @@
 
     function fmtNum(n) {
       const v = Number(n) || 0;
-      if (v === 0) return '';
+      if (v === 0) return '0';
       if (v >= 10000) return (v / 10000).toFixed(1).replace(/\.0$/, '') + '만';
       return v.toLocaleString('ko-KR');
     }
@@ -1307,8 +1304,8 @@
       const clean = String(hex || '').trim();
       if (!/^#[0-9a-fA-F]{6}$/.test(clean)) return;
       document.documentElement.style.setProperty('--theme', clean);
-      document.documentElement.style.setProperty('--theme-soft', clean + '66');
-      document.documentElement.style.setProperty('--theme-bg', clean + '18');
+      document.documentElement.style.setProperty('--theme-soft', clean + '88');
+      document.documentElement.style.setProperty('--theme-bg', clean + '24');
       $('customHexInput').value = clean;
       try { localStorage.setItem('hero_ui_theme', clean); } catch (e) {}
     }
@@ -1317,6 +1314,7 @@
       try { return localStorage.getItem('hero_ui_theme'); } catch (e) { return null; }
     })();
     if (savedTheme) applyThemeColor(savedTheme);
+    else applyThemeColor('#89cff0');
 
     document.querySelectorAll('.color-chip').forEach((btn) => {
       btn.addEventListener('click', () => applyThemeColor(btn.getAttribute('data-color')));
@@ -1326,7 +1324,7 @@
       let val = $('customHexInput').value.trim();
       if (!val.startsWith('#')) val = '#' + val;
       if (/^#[0-9a-fA-F]{6}$/.test(val)) applyThemeColor(val);
-      else alert('6자리 헥스 색상코드(예: #f48fb1)를 입력해 주세요.');
+      else alert('6자리 헥스 색상코드(예: #89cff0)를 입력해 주세요.');
     });
 
     function switchView(viewId, navBtnId) {
@@ -1625,7 +1623,58 @@
       `;
     }
 
+    // 리렌더링 시 열려 있던 멘션·인용·답장 서랍과 입력 중이던 텍스트 보존
+    function snapshotDrafts() {
+      const openDrawers = [];
+      const draftValues = {};
+      const draftSelects = {};
+      let focusedDrawerId = '';
+
+      const activeEl = document.activeElement;
+      if (activeEl && activeEl.tagName === 'INPUT') {
+        const parentDrawer = activeEl.closest('.drawer');
+        if (parentDrawer && parentDrawer.id) focusedDrawerId = parentDrawer.id;
+      }
+
+      document.querySelectorAll('#homeFeedList .drawer').forEach((d) => {
+        if (!d.id) return;
+        if (d.classList.contains('open')) openDrawers.push(d.id);
+        const inp = d.querySelector('input');
+        if (inp && inp.value) draftValues[d.id] = inp.value;
+        const sel = d.querySelector('select');
+        if (sel) draftSelects[d.id] = sel.value;
+      });
+
+      return { openDrawers, draftValues, draftSelects, focusedDrawerId };
+    }
+
+    function restoreDrafts(snap) {
+      if (!snap) return;
+      snap.openDrawers.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      });
+      Object.keys(snap.draftValues).forEach((id) => {
+        const el = document.getElementById(id);
+        const inp = el && el.querySelector('input');
+        if (inp) inp.value = snap.draftValues[id];
+      });
+      Object.keys(snap.draftSelects).forEach((id) => {
+        const el = document.getElementById(id);
+        const sel = el && el.querySelector('select');
+        if (sel) sel.value = snap.draftSelects[id];
+      });
+      if (snap.focusedDrawerId) {
+        const el = document.getElementById(snap.focusedDrawerId);
+        const inp = el && el.querySelector('input');
+        if (inp && document.activeElement !== inp) {
+          inp.focus();
+        }
+      }
+    }
+
     function renderHomeFeed() {
+      const snap = snapshotDrafts();
       const listEl = $('homeFeedList');
       listEl.innerHTML = '';
 
@@ -1807,7 +1856,6 @@
                   <span class="tweet-time">· ${shortTime(post.createdAt)}</span>
                 </div>
                 <div class="head-actions">
-                  ${isAdmin && !post.boostApplied ? `<button type="button" class="mini-pill-btn" data-sim3d="${post.id}">3일 경과</button>` : ''}
                   ${isAdmin ? `<button type="button" class="mini-pill-btn del" data-del-post="${post.id}">삭제</button>` : ''}
                 </div>
               </div>
@@ -1821,9 +1869,14 @@
                   <span>${fmtNum((post.replies || []).length)}</span>
                 </button>
 
-                <button type="button" class="act-btn rt ${isRt ? 'active' : ''}" data-rt-pop="rt_pop_${post.id}" title="재게시 / 인용">
-                  ${ICON_RT}<span>${fmtNum(post.retweets + (post.quotes || []).length)}</span>
-                </button>
+                <div class="act-group">
+                  <button type="button" class="act-btn rt ${isRt ? 'active' : ''}" data-rt-pop="rt_pop_${post.id}" title="재게시 / 인용">
+                    ${ICON_RT}
+                  </button>
+                  <button type="button" class="act-num-btn" data-bump-rt="${post.id}" title="누르면 숫자 증가">
+                    ${fmtNum(post.retweets + (post.quotes || []).length)}
+                  </button>
+                </div>
 
                 <div class="rt-popover" id="rt_pop_${post.id}">
                   <button type="button" class="rt-pop-item" data-do-rt="${post.id}">
@@ -1834,11 +1887,16 @@
                   </button>
                 </div>
 
-                <button type="button" class="act-btn like ${isLiked ? 'active' : ''}" data-post-like="${post.id}" title="마음에 들어요">
-                  ${isLiked ? ICON_HEART_FILLED : ICON_HEART_OUTLINE}<span>${fmtNum(post.likes)}</span>
-                </button>
+                <div class="act-group">
+                  <button type="button" class="act-btn like ${isLiked ? 'active' : ''}" data-post-like="${post.id}" title="마음에 들어요">
+                    ${isLiked ? ICON_HEART_FILLED : ICON_HEART_OUTLINE}
+                  </button>
+                  <button type="button" class="act-num-btn" data-bump-like="${post.id}" title="누르면 숫자 증가">
+                    ${fmtNum(post.likes)}
+                  </button>
+                </div>
 
-                <button type="button" class="act-btn" title="조회수">
+                <button type="button" class="act-btn" data-bump-view="${post.id}" title="누르면 조회수 증가">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
                   <span>${fmtNum(post.views)}</span>
                 </button>
@@ -1877,10 +1935,18 @@
         listEl.appendChild(block);
       });
 
+      restoreDrafts(snap);
+
       listEl.querySelectorAll('[data-open-drawer]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const el = document.getElementById(btn.getAttribute('data-open-drawer'));
-          if (el) el.classList.toggle('open');
+          if (el) {
+            el.classList.toggle('open');
+            if (el.classList.contains('open')) {
+              const inp = el.querySelector('input');
+              if (inp) inp.focus();
+            }
+          }
         });
       });
 
@@ -1922,6 +1988,24 @@
         });
       });
 
+      listEl.querySelectorAll('[data-bump-rt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          socket.emit('bump_stat', { postId: btn.getAttribute('data-bump-rt'), stat: 'retweets' });
+        });
+      });
+
+      listEl.querySelectorAll('[data-bump-like]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          socket.emit('bump_stat', { postId: btn.getAttribute('data-bump-like'), stat: 'likes' });
+        });
+      });
+
+      listEl.querySelectorAll('[data-bump-view]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          socket.emit('bump_stat', { postId: btn.getAttribute('data-bump-view'), stat: 'views' });
+        });
+      });
+
       listEl.querySelectorAll('[data-share-post]').forEach((btn) => {
         btn.addEventListener('click', () => openShareModal(btn.getAttribute('data-share-post')));
       });
@@ -1952,7 +2036,6 @@
         });
       });
 
-      // 관리자: 멘션에 답장 / 멘션 인용 / 인용에 답장
       listEl.querySelectorAll('[data-send-admin-rep-reply]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const [postId, replyId] = btn.getAttribute('data-send-admin-rep-reply').split('::');
@@ -2038,10 +2121,6 @@
           const [postId, quoteId] = btn.getAttribute('data-del-quo').split('::');
           if (confirm('이 인용을 삭제할까요?')) socket.emit('delete_quote', { postId, quoteId });
         });
-      });
-
-      listEl.querySelectorAll('[data-sim3d]').forEach((btn) => {
-        btn.addEventListener('click', () => socket.emit('simulate_three_days', btn.getAttribute('data-sim3d')));
       });
     }
 
@@ -2189,8 +2268,8 @@
         });
 
         $('dmActiveTitle').textContent = userSelectedChar === 'deku'
-          ? `${characters.deku.name} (${characters.deku.handle}) 쪽지방`
-          : `${characters.bakugo.name} (${characters.bakugo.handle}) 쪽지방`;
+          ? `${characters.deku.name} 쪽지방`
+          : `${characters.bakugo.name} 쪽지방`;
 
         const myRoom = dmRooms[myHandle] || { bakugo: [], deku: [] };
         renderDmBubbleList(myRoom[userSelectedChar] || [], 'user');
@@ -2234,7 +2313,7 @@
 
         const curRoom = dmRooms[adminSelectedUserHandle];
         const cLabel = adminSelectedChar === 'deku' ? characters.deku.name : characters.bakugo.name;
-        $('dmActiveTitle').textContent = `${curRoom.userName} (${curRoom.userHandle}) · ${cLabel} 방`;
+        $('dmActiveTitle').textContent = `${curRoom.userName} · ${cLabel} 방`;
         renderDmBubbleList((curRoom && curRoom[adminSelectedChar]) || [], 'admin');
       }
     }
@@ -2247,9 +2326,13 @@
       }
       box.innerHTML = msgs.map((m) => {
         const isMine = mode === 'admin' ? m.senderType === 'admin_char' : m.senderType === 'user';
+        // 바쿠고와 미도리야 메시지는 아이디를 뺀 닉네임만 표시
+        const displaySender = m.senderType === 'admin_char'
+          ? m.senderName
+          : `${m.senderName} (${m.senderHandle})`;
         return `
           <div class="dm-bubble ${isMine ? 'mine' : 'other'}">
-            <div class="dm-sender">${escapeHtml(m.senderName)} (${escapeHtml(m.senderHandle)})</div>
+            <div class="dm-sender">${escapeHtml(displaySender)}</div>
             <div>${escapeHtml(m.text)}</div>
           </div>
         `;
@@ -2319,7 +2402,6 @@
       `).join('');
     }
 
-    // 익명 건의사항
     $('sendSuggestionBtn').addEventListener('click', () => {
       const text = $('suggestionInput').value.trim();
       if (!text) return;
@@ -2343,7 +2425,6 @@
       `).join('');
     }
 
-    // 익명 프로필 추천 (최대 2장 + 최대 100자, 관리자만 열람)
     $('pickPfpRecImgBtn').addEventListener('click', () => {
       if (pfpRecImages.length >= 2) {
         alert('이미지는 최대 2장까지만 첨부할 수 있어요.');
